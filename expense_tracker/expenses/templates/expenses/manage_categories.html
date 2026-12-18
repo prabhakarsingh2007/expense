@@ -6,19 +6,19 @@
 {% block meta_keywords %}expense categories, custom tags, transaction classification, finance tags manager{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto py-8 px-4">
+<div class="max-w-4xl mx-auto py-2 sm:py-6">
     
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-10">
         <div>
-            <h2 class="text-3xl font-black text-slate-800 tracking-tight">Settings</h2>
-            <p class="text-slate-500 text-sm font-medium italic">Personalize your expense categories</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Categories</h2>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium italic">Personalize your expense categories</p>
         </div>
-        <a href="{% url 'add_expense' %}" class="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white px-6 py-3 rounded-2xl font-bold text-sm shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all transform active:scale-95">
+        <a href="{% url 'add_expense' %}" class="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white px-5 sm:px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all transform active:scale-95 no-underline self-start sm:self-auto">
             <i class="fas fa-plus text-xs"></i> Add New Expense
         </a>
     </div>
 
-    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-4 md:p-6 rounded-[2rem] shadow-xl shadow-indigo-200 border border-indigo-100 mb-10">
+    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-4 sm:p-6 rounded-3xl sm:rounded-[2rem] shadow-xl shadow-indigo-200 border border-indigo-100 mb-8 sm:mb-10">
         <form method="post" class="flex flex-col gap-3 md:flex-row md:gap-2">
             {% csrf_token %}
             <div class="flex-1 relative">

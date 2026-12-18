@@ -6,31 +6,31 @@
 {% block meta_keywords %}expense reports, spending analytics, charts graphs finance, financial trends, cash insights{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto py-8 px-4">
+<div class="max-w-7xl mx-auto py-2 sm:py-6">
     
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
         <div>
-            <h2 class="text-3xl font-black text-slate-800 tracking-tight">Analytics</h2>
-            <p class="text-slate-500 text-sm font-medium italic">Deep dive into your spending habits</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Analytics</h2>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium italic">Deep dive into your spending habits</p>
         </div>
-        <a href="{% url 'dashboard' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-600 px-5 py-2.5 rounded-2xl font-bold text-xs hover:bg-slate-50 transition-all">
+        <a href="{% url 'dashboard' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-600 px-4 sm:px-5 py-2.5 rounded-2xl font-bold text-xs hover:bg-slate-50 transition-all no-underline self-start sm:self-auto">
             <i class="fas fa-arrow-left"></i> Back to Dashboard
         </a>
     </div>
 
-    <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-[2.5rem] p-8 md:p-12 text-white shadow-2xl shadow-indigo-200 mb-10 relative overflow-hidden">
-        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 text-white shadow-2xl shadow-indigo-200 mb-6 sm:mb-10 relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
             <div>
-                <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-[10px] font-black uppercase tracking-widest mb-4">Smart Insights</span>
-                <h3 class="text-3xl md:text-4xl font-bold leading-tight">Your spending is <br>under control.</h3>
-                <p class="mt-4 text-indigo-100 text-sm font-medium opacity-80 max-w-sm">
+                <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-[10px] font-black uppercase tracking-widest mb-3 sm:mb-4">Smart Insights</span>
+                <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Your spending is <br class="hidden sm:inline">under control.</h3>
+                <p class="mt-3 sm:mt-4 text-indigo-100 text-xs sm:text-sm font-medium opacity-80 max-w-sm">
                     Aapne pichle mahine ke muqable categories ko acche se manage kiya hai. Keep it up!
                 </p>
             </div>
-            <div class="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-[2rem] min-w-[240px]">
+            <div class="w-full md:w-auto bg-white/10 backdrop-blur-xl border border-white/20 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] md:min-w-[240px]">
                 <p class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-200 mb-1">Total All-time Spend</p>
-                <h4 class="text-4xl font-black tracking-tighter">₹{{ total_expense|floatformat:0 }}</h4>
-                <div class="mt-4 flex items-center gap-2 text-xs font-bold text-emerald-300">
+                <h4 class="text-3xl sm:text-4xl font-black tracking-tighter break-words">₹{{ total_expense|floatformat:0 }}</h4>
+                <div class="mt-3 sm:mt-4 flex items-center gap-2 text-xs font-bold text-emerald-300">
                     <i class="fas fa-arrow-trend-up"></i>
                     <span>Tracking {{ months_tracked }} Months</span>
                 </div>
@@ -39,47 +39,47 @@
         <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-10">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Latest Month</p>
-            <h5 class="text-xl font-bold text-slate-800 tracking-tight">₹{{ latest_month_total|floatformat:0 }}</h5>
+            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">₹{{ latest_month_total|floatformat:0 }}</h5>
         </div>
-        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Categories</p>
-            <h5 class="text-xl font-bold text-slate-800 tracking-tight">{{ total_categories_used }} Active</h5>
+            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">{{ total_categories_used }} Active</h5>
         </div>
-        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Avg / Month</p>
-            <h5 class="text-xl font-bold text-slate-800 tracking-tight">₹12,450</h5> </div>
-        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">₹12,450</h5> </div>
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
             <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Frequency</p>
-            <h5 class="text-xl font-bold text-slate-800 tracking-tight">Daily</h5>
+            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">Daily</h5>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col">
-            <div class="flex items-center justify-between mb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-10">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col">
+            <div class="flex items-center justify-between mb-6 sm:mb-8">
                 <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest">Category Split</h4>
                 <i class="fas fa-chart-pie text-slate-300"></i>
             </div>
-            <div class="relative flex-1 min-h-[300px]">
+            <div class="relative flex-1 min-h-[240px] sm:min-h-[300px]">
                 <canvas id="pieChart"></canvas>
             </div>
         </div>
 
-        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col">
-            <div class="flex items-center justify-between mb-8">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col">
+            <div class="flex items-center justify-between mb-6 sm:mb-8">
                 <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest">Monthly Trend</h4>
                 <i class="fas fa-chart-bar text-slate-300"></i>
             </div>
-            <div class="relative flex-1 min-h-[300px]">
+            <div class="relative flex-1 min-h-[240px] sm:min-h-[300px]">
                 <canvas id="barChart"></canvas>
             </div>
         </div>
     </div>
 
-    <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-10 text-white overflow-hidden relative">
+    <div class="bg-slate-900 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 text-white overflow-hidden relative">
         <div class="relative z-10">
             <div class="flex items-center gap-3 mb-8">
                 <div class="w-10 h-10 bg-indigo-500 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/50">
@@ -154,7 +154,7 @@
                     data: monthlyData.map(item => item.total),
                     backgroundColor: '#6366f1',
                     borderRadius: 12,
-                    barThickness: 25
+                    maxBarThickness: 28
                 }]
             },
             options: {

@@ -6,27 +6,27 @@
 {% block meta_keywords %}set monthly budget, spending limit caps, money allocations, budget goals planner{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto py-8 px-4 space-y-10">
+<div class="max-w-7xl mx-auto py-2 sm:py-6 space-y-6 sm:space-y-10">
     
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-3xl font-black text-slate-800 tracking-tight">Budget Studio</h2>
-            <p class="text-slate-500 text-sm font-medium italic">Architect your monthly spending plan</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Budget Studio</h2>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium italic">Architect your monthly spending plan</p>
         </div>
-        <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-600 px-5 py-2.5 rounded-2xl font-bold text-xs hover:bg-slate-50 hover:shadow-sm transition-all">
+        <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-2 bg-white border border-slate-200 text-slate-600 px-4 sm:px-5 py-2.5 rounded-2xl font-bold text-xs hover:bg-slate-50 hover:shadow-sm transition-all self-start sm:self-auto no-underline">
             <i class="fas fa-arrow-left"></i> Back to Dashboard
         </a>
     </div>
 
-    <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 rounded-[2.5rem] p-8 md:p-12 text-white shadow-2xl shadow-indigo-200 relative overflow-hidden">
+    <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 text-white shadow-2xl shadow-indigo-200 relative overflow-hidden">
         <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-sky-400 opacity-20 rounded-full blur-3xl"></div>
 
-        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-8">
+        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-center gap-6 sm:gap-8">
             <div class="text-center lg:text-left">
-                <span class="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-[10px] font-black uppercase tracking-widest mb-4 text-white">KharchaGraph Money Manager</span>
-                <h3 class="text-4xl font-extrabold leading-tight">Monthly Studio</h3>
-                <p class="mt-2 text-indigo-100 text-sm font-medium">
+                <span class="inline-block px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-[10px] font-black uppercase tracking-widest mb-3 sm:mb-4 text-white">KharchaGraph Money Manager</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold leading-tight">Monthly Studio</h3>
+                <p class="mt-2 text-indigo-100 text-xs sm:text-sm font-medium">
                     {% if current_month_budget %}
                         Your live daily limit is active. Keep an eye on the targets!
                     {% else %}
@@ -34,16 +34,16 @@
                     {% endif %}
                 </p>
             </div>
-            <div class="bg-white/10 backdrop-blur-2xl border border-white/30 p-8 rounded-[2rem] text-center min-w-[280px] shadow-inner">
+            <div class="w-full lg:w-auto bg-white/10 backdrop-blur-2xl border border-white/30 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] text-center lg:min-w-[280px] shadow-inner">
                 <p class="text-[10px] font-black uppercase tracking-[0.2em] text-blue-200 mb-1">Recommended Daily Limit</p>
-                <h4 class="text-5xl font-black tracking-tighter">₹{{ current_month_daily_limit|floatformat:0 }}</h4>
+                <h4 class="text-3xl sm:text-5xl font-black tracking-tighter break-words">₹{{ current_month_daily_limit|floatformat:0 }}</h4>
             </div>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col items-center group hover:scale-[1.02] transition-transform">
-            <div class="relative w-36 h-36 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col items-center group hover:scale-[1.02] transition-transform">
+            <div class="relative w-32 h-32 sm:w-36 sm:h-36 mb-4 sm:mb-6">
                 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-50" />
                     <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8" fill="transparent" 
@@ -58,8 +58,8 @@
             <h5 class="font-black text-slate-400 uppercase text-[10px] tracking-widest">Monthly Limit</h5>
         </div>
 
-        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col items-center group hover:scale-[1.02] transition-transform">
-            <div class="relative w-36 h-36 mb-6">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col items-center group hover:scale-[1.02] transition-transform">
+            <div class="relative w-32 h-32 sm:w-36 sm:h-36 mb-4 sm:mb-6">
                 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-50" />
                     <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8" fill="transparent" 
@@ -74,8 +74,8 @@
             <h5 class="font-black text-slate-400 uppercase text-[10px] tracking-widest">Category Totals</h5>
         </div>
 
-        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col items-center group hover:scale-[1.02] transition-transform">
-            <div class="relative w-36 h-36 mb-6">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col items-center group hover:scale-[1.02] transition-transform">
+            <div class="relative w-32 h-32 sm:w-36 sm:h-36 mb-4 sm:mb-6">
                 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-50" />
                     <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="8" fill="transparent" 
@@ -103,10 +103,10 @@
     </div>
     {% endif %}
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
         
-        <div class="lg:col-span-5 space-y-8">
-            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50">
+        <div class="lg:col-span-5 space-y-6 sm:space-y-8">
+            <div class="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50">
                 <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest mb-6 flex items-center gap-3">
                     <span class="h-8 w-8 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center"><i class="fas fa-coins text-xs"></i></span>
                     Set Monthly Goal
@@ -131,7 +131,7 @@
                 </form>
             </div>
 
-            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50">
+            <div class="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50">
                 <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest mb-6 flex items-center gap-3">
                     <span class="h-8 w-8 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center"><i class="fas fa-layer-group text-xs"></i></span>
                     Category Splitter
@@ -139,8 +139,8 @@
                 <form method="post" class="space-y-5">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="set_category_budget">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="col-span-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
                             <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1 mb-2">Select Category</label>
                             <div class="relative">
                                 <select name="category" class="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl text-sm font-bold outline-none appearance-none focus:border-emerald-100 transition-all" required>
@@ -170,37 +170,37 @@
             </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-8">
-            <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50 overflow-hidden">
-                <div class="p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+            <div class="bg-white rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50 overflow-hidden">
+                <div class="p-5 sm:p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
                     <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest">Monthly Archives</h5>
                     <span class="text-[10px] font-bold text-slate-400">{{ monthly_budget_rows|length }} Records</span>
                 </div>
-                <div class="overflow-x-auto px-4 pb-4">
+                <div class="overflow-x-auto px-2 sm:px-4 pb-4">
                     <table class="w-full text-left border-separate border-spacing-y-2">
                         <thead>
                             <tr>
-                                <th class="px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date Range</th>
-                                <th class="px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Plan</th>
-                                <th class="px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                                <th class="px-3 sm:px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date Range</th>
+                                <th class="px-3 sm:px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Plan</th>
+                                <th class="px-3 sm:px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for row in monthly_budget_rows %}
                             <tr class="group {% if row.month|date:'Y-m' == default_month %}bg-indigo-50/50{% else %}hover:bg-slate-50/80{% endif %} rounded-2xl transition-all">
-                                <td class="px-6 py-5">
-                                    <div class="flex items-center gap-3">
-                                        <div class="h-10 w-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center font-black text-xs text-indigo-600 shadow-sm">
+                                <td class="px-3 sm:px-6 py-4 sm:py-5">
+                                    <div class="flex items-center gap-2.5 sm:gap-3">
+                                        <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center font-black text-xs text-indigo-600 shadow-sm flex-shrink-0">
                                             {{ row.month|date:'M' }}
                                         </div>
-                                        <span class="text-sm font-bold text-slate-700">{{ row.month|date:'Y' }}</span>
+                                        <span class="text-xs sm:text-sm font-bold text-slate-700">{{ row.month|date:'Y' }}</span>
                                     </div>
                                 </td>
-                                <td class="px-6 py-5 text-center">
-                                    <span class="text-sm font-black text-slate-900">₹{{ row.amount|floatformat:0 }}</span>
+                                <td class="px-3 sm:px-6 py-4 sm:py-5 text-center">
+                                    <span class="text-xs sm:text-sm font-black text-slate-900">₹{{ row.amount|floatformat:0 }}</span>
                                 </td>
-                                <td class="px-6 py-5 text-right">
-                                    <div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <td class="px-3 sm:px-6 py-4 sm:py-5 text-right">
+                                    <div class="flex justify-end gap-2 sm:gap-3 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                                         <a href="?monthly_month={{ row.month|date:'Y-m' }}&monthly_amount={{ row.amount }}" class="h-8 w-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all">
                                             <i class="fas fa-pen text-[10px]"></i>
                                         </a>
@@ -221,30 +221,30 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50 overflow-hidden">
-                <div class="p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
+            <div class="bg-white rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-2xl shadow-slate-100/50 overflow-hidden">
+                <div class="p-5 sm:p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
                     <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest">Active Category Allocations</h5>
                 </div>
-                <div class="overflow-x-auto px-4 pb-4">
+                <div class="overflow-x-auto px-2 sm:px-4 pb-4">
                     <table class="w-full text-left border-separate border-spacing-y-2">
                         <tbody>
                             {% for budget in budgets %}
                             <tr class="group hover:bg-slate-50 rounded-2xl transition-all border border-transparent hover:border-slate-100">
-                                <td class="px-6 py-5">
-                                    <div class="flex items-center gap-4">
-                                        <div class="h-11 w-11 bg-slate-50 rounded-2xl flex items-center justify-center text-lg shadow-inner">
+                                <td class="px-3 sm:px-6 py-4 sm:py-5">
+                                    <div class="flex items-center gap-3 sm:gap-4">
+                                        <div class="h-10 w-10 sm:h-11 sm:w-11 bg-slate-50 rounded-2xl flex items-center justify-center text-base sm:text-lg shadow-inner flex-shrink-0">
                                             {{ budget.category.icon }}
                                         </div>
                                         <div>
-                                            <p class="text-sm font-black text-slate-700 leading-none mb-1">{{ budget.category.name }}</p>
+                                            <p class="text-xs sm:text-sm font-black text-slate-700 leading-none mb-1">{{ budget.category.name }}</p>
                                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{{ budget.month|date:'F Y' }}</p>
                                         </div>
                                     </div>
                                 </td>
-                                <td class="px-6 py-5 text-right">
+                                <td class="px-3 sm:px-6 py-4 sm:py-5 text-right">
                                     <div class="flex flex-col items-end">
-                                        <span class="text-sm font-black text-slate-900">₹{{ budget.amount|floatformat:0 }}</span>
-                                        <form method="post" class="mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <span class="text-xs sm:text-sm font-black text-slate-900">₹{{ budget.amount|floatformat:0 }}</span>
+                                        <form method="post" class="mt-1 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                                             {% csrf_token %}
                                             <input type="hidden" name="action" value="delete_category_budget">
                                             <input type="hidden" name="category_budget_id" value="{{ budget.id }}">
