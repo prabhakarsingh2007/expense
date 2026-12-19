@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth.models import User
+from django.db import IntegrityError
 from django.db.models import Sum, Q
 from django.utils import timezone
 from datetime import datetime, timedelta
@@ -44,8 +45,29 @@ def _expense_date_bounds():
     today = timezone.localdate()
     min_date = today.replace(day=1)
     last_day = calendar.monthrange(today.year, today.month)[1]
-    max_date = today.replace(day=min(30, last_day))
+    max_date = today.replace(day=last_day)
     return min_date, max_date
+
+
+def _parse_amount(raw_amount, allow_zero=False):
+    try:
+        value = Decimal(str(raw_amount or '').strip())
+    except (InvalidOperation, ValueError):
+        return None, 'Please enter a valid amount.'
+
+    if value.is_nan() or value.is_infinite():
+        return None, 'Please enter a valid amount.'
+
+    if allow_zero:
+        if value < Decimal('0.00'):
+            return None, 'Amount cannot be negative.'
+    elif value <= Decimal('0.00'):
+        return None, 'Amount must be greater than zero.'
+
+    if value > Decimal('99999999.99'):
+        return None, 'Amount is too large.'
+
+    return value.quantize(Decimal('0.01')), None
 
 
 def _validate_expense_date(date_input):
@@ -117,6 +139,9 @@ def _sync_recurring_expenses(user):
     return generated_count
 
 def signup(request):
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():
@@ -174,7 +199,7 @@ def dashboard(request):
     _ensure_default_categories(request.user)
 
     all_user_expenses = Expense.objects.filter(user=request.user)
-    expenses = all_user_expenses.select_related('category').order_by('-date')[:10]
+    expenses = all_user_expenses.select_related('category').order_by('-date', '-created_at')[:10]
     total_expense = all_user_expenses.aggregate(Sum('amount'))['amount__sum'] or Decimal('0.00')
 
     current_month_start = timezone.localdate().replace(day=1)
@@ -277,7 +302,7 @@ def add_expense(request):
     min_date, max_date = _expense_date_bounds()
 
     if request.method == 'POST':
-        amount = request.POST.get('amount')
+        raw_amount = request.POST.get('amount')
         category_id = request.POST.get('category')
         date_input = request.POST.get('date')
         description = (request.POST.get('description') or request.POST.get('note') or '').strip()
@@ -285,81 +310,52 @@ def add_expense(request):
         is_recurring = request.POST.get('is_recurring') == 'on'
         frequency = request.POST.get('frequency', RecurringExpense.MONTHLY)
         recurring_end_date_input = (request.POST.get('recurring_end_date') or '').strip()
+
+        def _render_add_error(error_msg):
+            messages.error(request, error_msg)
+            return render(request, 'expenses/add_expense.html', {
+                'categories': categories,
+                'min_date': min_date,
+                'max_date': max_date,
+                'form_data': request.POST,
+                'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
+                'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
+            })
+
+        amount, amount_error = _parse_amount(raw_amount)
+        if amount_error:
+            return _render_add_error(amount_error)
+
+        if not category_id or not str(category_id).isdigit():
+            return _render_add_error('Please select a valid category.')
+
         selected_date, date_error = _validate_expense_date(date_input)
 
         if payment_type not in dict(Expense.PAYMENT_TYPE_CHOICES):
-            messages.error(request, 'Please select a valid payment type.')
-            return render(request, 'expenses/add_expense.html', {
-                'categories': categories,
-                'min_date': min_date,
-                'max_date': max_date,
-                'form_data': request.POST,
-                'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
-                'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-            })
+            return _render_add_error('Please select a valid payment type.')
 
         if date_error:
-            messages.error(request, date_error)
-            return render(request, 'expenses/add_expense.html', {
-                'categories': categories,
-                'min_date': min_date,
-                'max_date': max_date,
-                'form_data': request.POST,
-                'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
-                'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-            })
+            return _render_add_error(date_error)
 
         if not description:
-            messages.error(request, 'Description is required.')
-            return render(request, 'expenses/add_expense.html', {
-                'categories': categories,
-                'min_date': min_date,
-                'max_date': max_date,
-                'form_data': request.POST,
-                'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
-                'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-            })
+            return _render_add_error('Description is required.')
 
-        category = get_object_or_404(CustomCategory, id=category_id, user=request.user)
+        category = get_object_or_404(CustomCategory, id=int(category_id), user=request.user)
 
         recurring_rule = None
         if is_recurring:
             if frequency not in dict(RecurringExpense.FREQUENCY_CHOICES):
-                messages.error(request, 'Please select a valid recurring frequency.')
-                return render(request, 'expenses/add_expense.html', {
-                    'categories': categories,
-                    'min_date': min_date,
-                    'max_date': max_date,
-                    'form_data': request.POST,
-                    'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
-                    'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-                })
+                return _render_add_error('Please select a valid recurring frequency.')
 
             recurring_end_date = None
             if recurring_end_date_input:
                 try:
                     recurring_end_date = datetime.strptime(recurring_end_date_input, '%Y-%m-%d').date()
                 except ValueError:
-                    messages.error(request, 'Please select a valid recurring end date.')
-                    return render(request, 'expenses/add_expense.html', {
-                        'categories': categories,
-                        'min_date': min_date,
-                        'max_date': max_date,
-                        'form_data': request.POST,
-                        'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
-                        'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-                    })
+                    return _render_add_error('Please select a valid recurring end date.')
 
                 if recurring_end_date < selected_date:
-                    messages.error(request, 'Recurring end date must be on or after expense date.')
-                    return render(request, 'expenses/add_expense.html', {
-                        'categories': categories,
-                        'min_date': min_date,
-                        'max_date': max_date,
-                        'form_data': request.POST,
-                        'frequency_choices': RecurringExpense.FREQUENCY_CHOICES,
-                        'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-                    })
+                    return _render_add_error('Recurring end date must be on or after expense date.')
 
             recurring_rule = RecurringExpense.objects.create(
                 user=request.user,
@@ -410,7 +406,7 @@ def add_expense(request):
         'form_data': {
             'amount': '',
             'category': '',
-            'date': '',
+            'date': timezone.localdate().strftime('%Y-%m-%d'),
             'description': '',
             'payment_type': Expense.CASH,
             'is_recurring': '',
@@ -452,6 +448,8 @@ def report(request):
     ai_insights = analyze_expense(expenses)
     total_categories_used = category_data.count()
     latest_month_total = monthly_chart_data[-1]['total'] if monthly_chart_data else 0
+    months_tracked = len(monthly_chart_data)
+    avg_per_month = (total_expense / Decimal(months_tracked)) if months_tracked else Decimal('0.00')
 
     return render(request, 'expenses/report.html', {
         'pie_data': json.dumps(pie_data),
@@ -460,7 +458,8 @@ def report(request):
         'total_expense': total_expense,
         'total_categories_used': total_categories_used,
         'latest_month_total': latest_month_total,
-        'months_tracked': len(monthly_chart_data),
+        'months_tracked': months_tracked,
+        'avg_per_month': avg_per_month,
     })
 
 
@@ -474,11 +473,8 @@ def edit_expense(request, id):
     min_date, max_date = _expense_date_bounds()
 
     if request.method == 'POST':
-        expense.amount = request.POST.get('amount')
-        date_input = request.POST.get('date')
-        selected_date, date_error = _validate_expense_date(date_input)
-        if date_error:
-            messages.error(request, date_error)
+        def _render_edit_error(error_msg):
+            messages.error(request, error_msg)
             return render(request, 'expenses/edit_expense.html', {
                 'expense': expense,
                 'categories': categories,
@@ -486,33 +482,31 @@ def edit_expense(request, id):
                 'max_date': max_date,
                 'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
             })
+
+        parsed_amount, amount_error = _parse_amount(request.POST.get('amount'))
+        if amount_error:
+            return _render_edit_error(amount_error)
+        expense.amount = parsed_amount
+
+        date_input = request.POST.get('date')
+        selected_date, date_error = _validate_expense_date(date_input)
+        if date_error:
+            return _render_edit_error(date_error)
 
         expense.date = selected_date
         expense.description = (request.POST.get('description') or request.POST.get('note') or '').strip()
         if not expense.description:
-            messages.error(request, 'Description is required.')
-            return render(request, 'expenses/edit_expense.html', {
-                'expense': expense,
-                'categories': categories,
-                'min_date': min_date,
-                'max_date': max_date,
-                'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-            })
+            return _render_edit_error('Description is required.')
         expense.note = expense.description
         payment_type = (request.POST.get('payment_type') or Expense.CASH).strip().lower()
         if payment_type not in dict(Expense.PAYMENT_TYPE_CHOICES):
-            messages.error(request, 'Please select a valid payment type.')
-            return render(request, 'expenses/edit_expense.html', {
-                'expense': expense,
-                'categories': categories,
-                'min_date': min_date,
-                'max_date': max_date,
-                'payment_type_choices': Expense.PAYMENT_TYPE_CHOICES,
-            })
+            return _render_edit_error('Please select a valid payment type.')
         expense.payment_type = payment_type
 
         category_id = request.POST.get('category')
-        expense.category = get_object_or_404(CustomCategory, id=category_id, user=request.user)
+        if not category_id or not str(category_id).isdigit():
+            return _render_edit_error('Please select a valid category.')
+        expense.category = get_object_or_404(CustomCategory, id=int(category_id), user=request.user)
 
         expense.save()
         messages.success(request, 'Expense updated!')
@@ -630,13 +624,25 @@ def manage_categories(request):
     categories = CustomCategory.objects.filter(user=request.user).order_by('name')
 
     if request.method == 'POST':
-        name = request.POST.get('name')
+        name = (request.POST.get('name') or '').strip()
+        if not name:
+            messages.error(request, 'Category name is required.')
+            return redirect('manage_categories')
+        if len(name) > 50:
+            messages.error(request, 'Category name must be 50 characters or fewer.')
+            return redirect('manage_categories')
+        if CustomCategory.objects.filter(user=request.user, name__iexact=name).exists():
+            messages.error(request, f'"{name}" category already exists.')
+            return redirect('manage_categories')
 
-        CustomCategory.objects.create(
-            user=request.user,
-            name=name
-        )
-        messages.success(request, f'{name} category created!')
+        try:
+            CustomCategory.objects.create(
+                user=request.user,
+                name=name
+            )
+            messages.success(request, f'{name} category created!')
+        except IntegrityError:
+            messages.error(request, f'"{name}" category already exists.')
         return redirect('manage_categories')
 
     return render(request, 'expenses/manage_categories.html', {'categories': categories})
@@ -702,10 +708,13 @@ def set_budget(request):
         action = request.POST.get('action')
 
         if action == 'set_monthly_budget':
-            amount = request.POST.get('monthly_amount')
+            raw_amount = request.POST.get('monthly_amount')
             month_input = request.POST.get('monthly_month', '')
+            amount, amount_error = _parse_amount(raw_amount)
             month, month_error = _parse_month_input(month_input)
-            if month_error:
+            if amount_error:
+                messages.error(request, amount_error)
+            elif month_error:
                 messages.error(request, month_error)
             else:
                 MonthlyBudget.objects.update_or_create(
@@ -717,22 +726,37 @@ def set_budget(request):
 
         elif action == 'delete_monthly_budget':
             monthly_budget_id = request.POST.get('monthly_budget_id')
-            monthly_budget = get_object_or_404(MonthlyBudget, id=monthly_budget_id, user=request.user)
-            monthly_budget.delete()
-            messages.success(request, 'Monthly budget deleted successfully!')
+            if not monthly_budget_id or not str(monthly_budget_id).isdigit():
+                messages.error(request, 'Invalid monthly budget selection.')
+            else:
+                monthly_budget = get_object_or_404(MonthlyBudget, id=int(monthly_budget_id), user=request.user)
+                monthly_budget.delete()
+                messages.success(request, 'Monthly budget deleted successfully!')
 
         elif action == 'delete_category_budget':
             category_budget_id = request.POST.get('category_budget_id')
-            category_budget = get_object_or_404(Budget, id=category_budget_id, user=request.user)
-            category_budget.delete()
-            messages.success(request, 'Category budget deleted successfully!')
+            if not category_budget_id or not str(category_budget_id).isdigit():
+                messages.error(request, 'Invalid category budget selection.')
+            else:
+                category_budget = get_object_or_404(Budget, id=int(category_budget_id), user=request.user)
+                category_budget.delete()
+                messages.success(request, 'Category budget deleted successfully!')
 
         else:
             category_id = request.POST.get('category')
-            amount = request.POST.get('amount')
+            raw_amount = request.POST.get('amount')
             month_input = request.POST.get('month', '')
 
-            category = get_object_or_404(CustomCategory, id=category_id, user=request.user)
+            amount, amount_error = _parse_amount(raw_amount)
+            if amount_error:
+                messages.error(request, amount_error)
+                return redirect('set_budget')
+
+            if not category_id or not str(category_id).isdigit():
+                messages.error(request, 'Please select a valid category.')
+                return redirect('set_budget')
+
+            category = get_object_or_404(CustomCategory, id=int(category_id), user=request.user)
             month, month_error = _parse_month_input(month_input)
 
             if month_error:
@@ -882,4 +906,4 @@ def sitemap_xml(request):
     xml_content.append('</urlset>')
     
     return HttpResponse("\n".join(xml_content), content_type="application/xml; charset=utf-8")
-
+
