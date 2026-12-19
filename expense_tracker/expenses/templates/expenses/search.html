@@ -10,33 +10,33 @@
     
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Search Vault</h2>
-            <p class="text-slate-500 text-xs sm:text-sm font-medium italic">Filter through your financial history</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight">Expense History</h2>
+            <p class="text-[#78716C] text-xs sm:text-sm font-medium italic">Filter through your financial records</p>
         </div>
         {% if query or selected_category or start_date or end_date %}
-        <a href="{% url 'search' %}" class="inline-flex items-center gap-2 text-rose-500 bg-rose-50 px-4 py-2 rounded-xl text-xs font-bold hover:bg-rose-100 transition-all self-start sm:self-auto no-underline">
+        <a href="{% url 'search' %}" class="inline-flex items-center gap-2 text-rose-600 bg-rose-50 border border-rose-200 px-4 py-2 rounded-xl text-xs font-bold hover:bg-rose-100 transition-all self-start sm:self-auto no-underline">
             <i class="fas fa-times-circle"></i> Reset All Filters
         </a>
         {% endif %}
     </div>
 
-    <div class="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-xl shadow-slate-100 border border-slate-100 overflow-hidden">
-        <div class="p-4 sm:p-6 md:p-8 bg-slate-50/50 border-b border-slate-100">
+    <div class="bg-white rounded-3xl shadow-xs border border-[#E7E5E4] overflow-hidden">
+        <div class="p-4 sm:p-6 md:p-8 bg-[#FAF8F5] border-b border-[#E7E5E4]">
             <form method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
                 <div class="sm:col-span-2 lg:col-span-4 relative group">
-                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">Keyword</label>
+                    <label class="block text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">Keyword</label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A8A29E] group-focus-within:text-[#EA580C] transition-colors">
                             <i class="fas fa-search text-sm"></i>
                         </div>
                         <input type="text" name="q" value="{{ query }}" placeholder="Food, Rent, 500..."
-                               class="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-white border border-slate-200 rounded-2xl text-sm font-semibold focus:ring-4 focus:ring-indigo-50 outline-none transition-all">
+                               class="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-white border border-[#E7E5E4] rounded-2xl text-sm font-semibold text-[#1C1917] focus:ring-2 focus:ring-[#EA580C] outline-none transition-all">
                     </div>
                 </div>
 
                 <div class="sm:col-span-2 lg:col-span-3">
-                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">Category</label>
-                    <select name="category" class="w-full px-4 py-3 sm:py-3.5 bg-white border border-slate-200 rounded-2xl text-sm font-semibold focus:ring-4 focus:ring-indigo-50 outline-none appearance-none cursor-pointer">
+                    <label class="block text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">Category</label>
+                    <select name="category" class="w-full px-4 py-3 sm:py-3.5 bg-white border border-[#E7E5E4] rounded-2xl text-sm font-semibold text-[#1C1917] focus:ring-2 focus:ring-[#EA580C] outline-none appearance-none cursor-pointer">
                         <option value="">All Categories</option>
                         {% for cat in categories %}
                             <option value="{{ cat.id }}" {% if selected_category == cat.id|stringformat:'s' %}selected{% endif %}>
@@ -47,19 +47,19 @@
                 </div>
 
                 <div class="lg:col-span-2">
-                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">From</label>
+                    <label class="block text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">From</label>
                     <input type="date" name="start_date" value="{{ start_date }}" 
-                           class="w-full px-4 py-3 sm:py-3.5 bg-white border border-slate-200 rounded-2xl text-sm font-semibold focus:ring-4 focus:ring-indigo-50 outline-none">
+                           class="w-full px-4 py-3 sm:py-3.5 bg-white border border-[#E7E5E4] rounded-2xl text-sm font-semibold text-[#1C1917] focus:ring-2 focus:ring-[#EA580C] outline-none">
                 </div>
 
                 <div class="lg:col-span-2">
-                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">To</label>
+                    <label class="block text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1.5 sm:mb-2 ml-1">To</label>
                     <input type="date" name="end_date" value="{{ end_date }}" 
-                           class="w-full px-4 py-3 sm:py-3.5 bg-white border border-slate-200 rounded-2xl text-sm font-semibold focus:ring-4 focus:ring-indigo-50 outline-none">
+                           class="w-full px-4 py-3 sm:py-3.5 bg-white border border-[#E7E5E4] rounded-2xl text-sm font-semibold text-[#1C1917] focus:ring-2 focus:ring-[#EA580C] outline-none">
                 </div>
 
                 <div class="sm:col-span-2 lg:col-span-1 flex items-end">
-                    <button type="submit" class="w-full h-[48px] sm:h-[52px] bg-slate-900 text-white rounded-2xl hover:bg-indigo-600 transition-all shadow-lg shadow-slate-200 flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full h-[48px] sm:h-[52px] bg-[#EA580C] text-white rounded-2xl hover:bg-[#C2410C] transition-all shadow-xs flex items-center justify-center gap-2">
                         <i class="fas fa-filter"></i>
                         <span class="lg:hidden text-xs font-bold uppercase tracking-wider">Apply Filters</span>
                     </button>
@@ -68,31 +68,31 @@
         </div>
 
         <!-- Mobile Card List -->
-        <div class="md:hidden divide-y divide-slate-100">
+        <div class="md:hidden divide-y divide-[#F5F5F4]">
             {% for expense in expenses %}
             <div class="p-4 space-y-3">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-base flex-shrink-0">{{ expense.category.icon }}</span>
+                        <span class="w-9 h-9 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] flex items-center justify-center text-base flex-shrink-0">{{ expense.category.icon }}</span>
                         <div class="min-w-0">
-                            <p class="text-sm font-bold text-slate-800 truncate">{{ expense.category.name }}</p>
-                            <p class="text-[11px] font-semibold text-slate-400">{{ expense.date|date:'d M, Y' }}</p>
+                            <p class="text-sm font-bold text-[#1C1917] truncate">{{ expense.category.name }}</p>
+                            <p class="text-[11px] font-semibold text-[#78716C]">{{ expense.date|date:'d M, Y' }}</p>
                         </div>
                     </div>
                     <div class="text-right flex-shrink-0">
-                        <p class="text-base font-black text-slate-900">₹{{ expense.amount|floatformat:2 }}</p>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 uppercase">{{ expense.get_payment_type_display }}</span>
+                        <p class="text-base font-black text-[#1C1917]">₹{{ expense.amount|floatformat:2 }}</p>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FFF7ED] text-[#EA580C] uppercase">{{ expense.get_payment_type_display }}</span>
                     </div>
                 </div>
                 {% if expense.description or expense.note %}
-                <p class="text-xs text-slate-500 font-medium leading-relaxed">{{ expense.description|default:expense.note }}</p>
+                <p class="text-xs text-[#57534E] font-medium leading-relaxed">{{ expense.description|default:expense.note }}</p>
                 {% endif %}
                 <div class="flex items-center justify-end gap-2 pt-1">
-                    <a href="{% url 'edit_expense' expense.id %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-xs font-bold no-underline">
+                    <a href="{% url 'edit_expense' expense.id %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF7ED] text-[#EA580C] text-xs font-bold no-underline">
                         <i class="fas fa-edit text-[11px]"></i> Edit
                     </a>
                     <a href="{% url 'delete_expense' expense.id %}" onclick="return confirm('Delete this record?')"
-                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-500 text-xs font-bold no-underline">
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold no-underline">
                         <i class="fas fa-trash-alt text-[11px]"></i> Delete
                     </a>
                 </div>
@@ -100,11 +100,11 @@
             {% empty %}
             <div class="px-6 py-16 text-center">
                 <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-slate-200 text-2xl mb-3">
+                    <div class="w-16 h-16 bg-[#FAF8F5] rounded-full flex items-center justify-center text-[#A8A29E] text-2xl mb-3">
                         <i class="fas fa-search-minus"></i>
                     </div>
-                    <h4 class="text-slate-400 font-bold tracking-tight">No results found</h4>
-                    <p class="text-slate-400 text-xs mt-1">Try adjusting your filters or keywords.</p>
+                    <h4 class="text-[#78716C] font-bold tracking-tight">No results found</h4>
+                    <p class="text-[#A8A29E] text-xs mt-1">Try adjusting your filters or keywords.</p>
                 </div>
             </div>
             {% endfor %}
@@ -114,43 +114,43 @@
         <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-white border-b border-slate-50">
-                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Transaction Date</th>
-                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Category</th>
-                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Amount</th>
-                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Payment</th>
-                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Description</th>
-                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-right">Actions</th>
+                    <tr class="bg-white border-b border-[#F5F5F4]">
+                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-[#78716C] uppercase tracking-[0.2em]">Transaction Date</th>
+                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-[#78716C] uppercase tracking-[0.2em]">Category</th>
+                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-[#78716C] uppercase tracking-[0.2em]">Amount</th>
+                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-[#78716C] uppercase tracking-[0.2em]">Payment</th>
+                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-[#78716C] uppercase tracking-[0.2em]">Description</th>
+                        <th class="px-6 lg:px-8 py-5 text-[10px] font-black text-[#78716C] uppercase tracking-[0.2em] text-right">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-50">
+                <tbody class="divide-y divide-[#F5F5F4]">
                     {% for expense in expenses %}
-                    <tr class="group hover:bg-slate-50/50 transition-colors">
+                    <tr class="group hover:bg-[#FAF8F5] transition-colors">
                         <td class="px-6 lg:px-8 py-5 whitespace-nowrap">
-                            <span class="text-sm font-bold text-slate-500">{{ expense.date|date:'d M, Y' }}</span>
+                            <span class="text-sm font-bold text-[#57534E]">{{ expense.date|date:'d M, Y' }}</span>
                         </td>
                         <td class="px-6 lg:px-8 py-5">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-sm flex-shrink-0">{{ expense.category.icon }}</span>
-                                <span class="text-sm font-bold text-slate-700">{{ expense.category.name }}</span>
+                                <span class="w-8 h-8 rounded-lg bg-[#FAF8F5] border border-[#E7E5E4] flex items-center justify-center text-sm flex-shrink-0">{{ expense.category.icon }}</span>
+                                <span class="text-sm font-bold text-[#1C1917]">{{ expense.category.name }}</span>
                             </div>
                         </td>
                         <td class="px-6 lg:px-8 py-5 whitespace-nowrap">
-                            <span class="text-base font-black text-slate-900">₹{{ expense.amount|floatformat:2 }}</span>
+                            <span class="text-base font-black text-[#1C1917]">₹{{ expense.amount|floatformat:2 }}</span>
                         </td>
                         <td class="px-6 lg:px-8 py-5 whitespace-nowrap">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 uppercase">{{ expense.get_payment_type_display }}</span>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#FFF7ED] text-[#EA580C] uppercase">{{ expense.get_payment_type_display }}</span>
                         </td>
                         <td class="px-6 lg:px-8 py-5">
-                            <p class="text-sm text-slate-500 max-w-xs truncate font-medium">{{ expense.description|default:expense.note|default:'—' }}</p>
+                            <p class="text-sm text-[#57534E] max-w-xs truncate font-medium">{{ expense.description|default:expense.note|default:'—' }}</p>
                         </td>
                         <td class="px-6 lg:px-8 py-5 text-right">
                             <div class="flex justify-end gap-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
-                                <a href="{% url 'edit_expense' expense.id %}" class="w-9 h-9 flex items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all">
+                                <a href="{% url 'edit_expense' expense.id %}" class="w-9 h-9 flex items-center justify-center rounded-xl bg-[#FFF7ED] text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition-all">
                                     <i class="fas fa-edit text-xs"></i>
                                 </a>
                                 <a href="{% url 'delete_expense' expense.id %}" onclick="return confirm('Delete this record?')" 
-                                   class="w-9 h-9 flex items-center justify-center rounded-xl bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white transition-all">
+                                   class="w-9 h-9 flex items-center justify-center rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition-all">
                                     <i class="fas fa-trash-alt text-xs"></i>
                                 </a>
                             </div>
@@ -160,11 +160,11 @@
                     <tr>
                         <td colspan="6" class="px-8 py-24 text-center">
                             <div class="flex flex-col items-center">
-                                <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center text-slate-200 text-3xl mb-4">
+                                <div class="w-20 h-20 bg-[#FAF8F5] rounded-full flex items-center justify-center text-[#A8A29E] text-3xl mb-4">
                                     <i class="fas fa-search-minus"></i>
                                 </div>
-                                <h4 class="text-slate-400 font-bold tracking-tight">No results found</h4>
-                                <p class="text-slate-400 text-xs mt-1">Try adjusting your filters or keywords.</p>
+                                <h4 class="text-[#78716C] font-bold tracking-tight">No results found</h4>
+                                <p class="text-[#A8A29E] text-xs mt-1">Try adjusting your filters or keywords.</p>
                             </div>
                         </td>
                     </tr>
@@ -174,14 +174,11 @@
         </div>
     </div>
 
-    <div class="flex items-center gap-3 sm:gap-4 px-5 sm:px-8 py-4 bg-indigo-900 rounded-2xl sm:rounded-[2rem] text-white overflow-hidden relative shadow-lg shadow-indigo-100">
-        <div class="relative z-10 flex items-center gap-3">
-            <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-xs flex-shrink-0">
-                <i class="fas fa-lightbulb"></i>
-            </div>
-            <p class="text-[11px] font-bold uppercase tracking-wider sm:tracking-widest opacity-80 leading-relaxed">Pro Tip: Search for "2026-03" to see all expenses from this month!</p>
+    <div class="flex items-center gap-3 sm:gap-4 px-5 sm:px-8 py-4 bg-[#FFF7ED] border border-[#FED7AA] rounded-2xl text-[#9A3412] shadow-xs">
+        <div class="w-8 h-8 bg-white rounded-full border border-[#FED7AA] flex items-center justify-center text-xs text-[#EA580C] flex-shrink-0">
+            <i class="fas fa-lightbulb"></i>
         </div>
-        <div class="absolute -right-4 top-0 h-full w-32 bg-gradient-to-l from-white/10 to-transparent skew-x-12"></div>
+        <p class="text-[11px] font-bold uppercase tracking-wider sm:tracking-widest leading-relaxed">Pro Tip: Search by keyword or select a date range to review specific months!</p>
     </div>
 </div>
 {% endblock %}

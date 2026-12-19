@@ -47,7 +47,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
     <link rel="manifest" href="{% static 'site.webmanifest' %}">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#ea580c">
     <meta name="apple-mobile-web-app-title" content="KharchaGraph">
     <meta name="application-name" content="KharchaGraph">
 
@@ -181,7 +181,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         .glass-effect {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
@@ -193,81 +193,81 @@
             100% { background-position: 200% 0; }
         }
         .shimmer-bg {
-            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background: linear-gradient(90deg, #ede9e2 25%, #f7f4ef 50%, #ede9e2 75%);
             background-size: 200% 100%;
             animation: shimmer 1.5s infinite linear;
         }
     </style>
 </head>
 
-<body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col pb-24 lg:pb-0">
+<body class="bg-[#FAF8F5] text-[#292524] min-h-screen flex flex-col pb-24 lg:pb-0">
 
     <!-- Desktop Header -->
-    <header class="hidden lg:block glass-effect sticky top-0 z-50 border-b border-slate-100 px-6 xl:px-8 py-3.5">
+    <header class="hidden lg:block glass-effect sticky top-0 z-50 border-b border-[#E7E5E4] px-6 xl:px-8 py-3.5">
         <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
-            <a href="{% if request.user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}" class="flex items-center gap-3 no-underline flex-shrink-0">
+            <a href="{% if request.user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}" class="flex items-center gap-2.5 no-underline flex-shrink-0">
                 <img
                     src="{% static 'images/symbol_transparent.png' %}"
                     alt="KharchaGraph logo"
-                    class="h-9 xl:h-10 w-auto object-contain"
+                    class="h-8 xl:h-9 w-auto object-contain"
                 >
-                <span class="text-xl xl:text-2xl font-black text-slate-900 tracking-tight">Kharcha<span class="text-indigo-600 italic">Graph</span></span>
+                <span class="text-xl xl:text-2xl font-black text-[#1C1917] tracking-tight">Kharcha<span class="text-[#EA580C]">Graph</span></span>
             </a>
 
             <nav class="flex items-center gap-1 xl:gap-1.5 flex-wrap justify-end">
                 {% if request.user.is_authenticated %}
-                <a href="{% url 'dashboard' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'dashboard' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Dashboard</a>
-                <a href="{% url 'search' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'search' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">History</a>
-                <a href="{% url 'report' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'report' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Analytics</a>
-                <a href="{% url 'set_budget' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'set_budget' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Budget</a>
-                <a href="{% url 'manage_categories' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'manage_categories' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Categories</a>
-                <a href="{% url 'recurring_expenses' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'recurring_expenses' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Recurring</a>
-                <a href="{% url 'about_me' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'about_me' %}text-indigo-600 bg-indigo-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline inline-flex items-center gap-1.5 transition-colors">
+                <a href="{% url 'dashboard' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'dashboard' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Dashboard</a>
+                <a href="{% url 'search' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'search' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">History</a>
+                <a href="{% url 'report' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'report' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Analytics</a>
+                <a href="{% url 'set_budget' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'set_budget' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Budget</a>
+                <a href="{% url 'manage_categories' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'manage_categories' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Categories</a>
+                <a href="{% url 'recurring_expenses' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'recurring_expenses' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Recurring</a>
+                <a href="{% url 'about_me' %}" class="px-3 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'about_me' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline inline-flex items-center gap-1.5 transition-colors">
                     <i class="fas fa-circle-info"></i>
                     <span>About</span>
                 </a>
 
-                <div class="h-6 w-[1px] bg-slate-200 mx-1.5"></div>
-                <a href="{% url 'add_expense' %}" class="px-3.5 py-2 text-sm font-bold bg-indigo-600 text-white rounded-xl no-underline hover:bg-indigo-500 shadow-sm transition-colors">+ Add</a>
-                <a href="{% url 'logout' %}" class="px-3 py-2 text-rose-500 hover:bg-rose-50 rounded-xl font-bold text-sm no-underline transition-colors">Logout</a>
+                <div class="h-5 w-[1px] bg-[#E7E5E4] mx-1.5"></div>
+                <a href="{% url 'add_expense' %}" class="px-3.5 py-2 text-sm font-bold bg-[#EA580C] text-white rounded-xl no-underline hover:bg-[#C2410C] shadow-sm transition-colors">+ Add</a>
+                <a href="{% url 'logout' %}" class="px-3 py-2 text-rose-600 hover:bg-rose-50 rounded-xl font-bold text-sm no-underline transition-colors">Logout</a>
                 {% else %}
-                <a href="{% url 'features' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'features' %}text-emerald-600 bg-emerald-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Features</a>
-                <a href="{% url 'faq' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'faq' %}text-emerald-600 bg-emerald-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">FAQ</a>
-                <a href="{% url 'contact' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'contact' %}text-emerald-600 bg-emerald-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline transition-colors">Contact</a>
-                <a href="{% url 'about_me' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'about_me' %}text-emerald-600 bg-emerald-50{% else %}text-slate-600 hover:bg-slate-50{% endif %} rounded-xl no-underline inline-flex items-center gap-1.5 transition-colors">
+                <a href="{% url 'features' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'features' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Features</a>
+                <a href="{% url 'faq' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'faq' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">FAQ</a>
+                <a href="{% url 'contact' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'contact' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline transition-colors">Contact</a>
+                <a href="{% url 'about_me' %}" class="px-3.5 py-2 text-sm font-bold {% if request.resolver_match.url_name == 'about_me' %}text-[#EA580C] bg-[#FFF7ED]{% else %}text-[#57534E] hover:bg-[#F5F2EC] hover:text-[#1C1917]{% endif %} rounded-xl no-underline inline-flex items-center gap-1.5 transition-colors">
                     <i class="fas fa-circle-info"></i>
                     <span>About</span>
                 </a>
-                <div class="h-6 w-[1px] bg-slate-200 mx-1.5"></div>
-                <a href="{% url 'login' %}" class="px-3.5 py-2 text-sm font-bold text-slate-600 hover:bg-slate-50 rounded-xl no-underline transition-colors">Login</a>
-                <a href="{% url 'signup' %}" class="px-4 py-2.5 text-sm font-bold bg-indigo-600 text-white rounded-xl no-underline hover:bg-indigo-500 shadow-md shadow-indigo-100 transition-colors">Sign Up</a>
+                <div class="h-5 w-[1px] bg-[#E7E5E4] mx-1.5"></div>
+                <a href="{% url 'login' %}" class="px-3.5 py-2 text-sm font-bold text-[#44403C] hover:bg-[#F5F2EC] rounded-xl no-underline transition-colors">Login</a>
+                <a href="{% url 'signup' %}" class="px-4 py-2 text-sm font-bold bg-[#EA580C] text-white rounded-xl no-underline hover:bg-[#C2410C] shadow-sm transition-colors">Sign Up</a>
                 {% endif %}
             </nav>
         </div>
     </header>
 
     <!-- Mobile & Tablet Top Header -->
-    <header class="lg:hidden glass-effect sticky top-0 z-50 border-b border-slate-100 px-4 sm:px-6 py-3 flex justify-between items-center gap-2">
+    <header class="lg:hidden glass-effect sticky top-0 z-50 border-b border-[#E7E5E4] px-4 sm:px-6 py-3 flex justify-between items-center gap-2">
         <a href="{% if request.user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'home' %}{% endif %}" class="no-underline flex items-center gap-2 min-w-0">
             <img
                 src="{% static 'images/symbol_transparent.png' %}"
                 alt="KharchaGraph logo"
                 class="h-7 sm:h-8 w-auto object-contain flex-shrink-0"
             >
-            <span class="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate">Kharcha<span class="text-indigo-600 italic">Graph</span></span>
+            <span class="text-lg sm:text-xl font-black text-[#1C1917] tracking-tight truncate">Kharcha<span class="text-[#EA580C]">Graph</span></span>
         </a>
         <div class="flex items-center gap-2 flex-shrink-0">
             {% if request.user.is_authenticated %}
-            <a href="{% url 'set_budget' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold {% if request.resolver_match.url_name == 'set_budget' %}bg-indigo-600 text-white{% else %}bg-indigo-50 text-indigo-600{% endif %} no-underline">
+            <a href="{% url 'set_budget' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold {% if request.resolver_match.url_name == 'set_budget' %}bg-[#EA580C] text-white{% else %}bg-[#FFF7ED] text-[#EA580C] border border-[#FED7AA]{% endif %} no-underline">
                 <i class="fas fa-wallet"></i>
                 <span class="hidden sm:inline">Budget</span>
             </a>
-            <button type="button" onclick="toggleMobileSheet()" aria-label="Open menu" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition-colors">
+            <button type="button" onclick="toggleMobileSheet()" aria-label="Open menu" class="w-9 h-9 rounded-xl bg-[#F5F2EC] text-[#44403C] flex items-center justify-center hover:bg-[#E7E5E4] transition-colors">
                 <i class="fas fa-bars text-sm"></i>
             </button>
             {% else %}
-            <a href="{% url 'login' %}" class="px-3 py-1.5 rounded-xl text-xs font-bold {% if request.resolver_match.url_name == 'login' %}bg-slate-900 text-white{% else %}bg-slate-100 text-slate-700{% endif %} no-underline">Login</a>
-            <button type="button" onclick="toggleMobileSheet()" aria-label="Open menu" class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-100 transition-colors">
+            <a href="{% url 'login' %}" class="px-3 py-1.5 rounded-xl text-xs font-bold {% if request.resolver_match.url_name == 'login' %}bg-[#EA580C] text-white{% else %}bg-[#F5F2EC] text-[#44403C]{% endif %} no-underline">Login</a>
+            <button type="button" onclick="toggleMobileSheet()" aria-label="Open menu" class="w-9 h-9 rounded-xl bg-[#FFF7ED] text-[#EA580C] border border-[#FED7AA] flex items-center justify-center hover:bg-[#FFEDD5] transition-colors">
                 <i class="fas fa-bars text-sm"></i>
             </button>
             {% endif %}
@@ -275,13 +275,13 @@
     </header>
 
     <!-- Global Page Loader (Center Spinner) -->
-    <div id="page-loader" class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#f8fafc]/90 backdrop-blur-md transition-opacity duration-300">
+    <div id="page-loader" class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FAF8F5]/90 backdrop-blur-md transition-opacity duration-300">
         <div class="flex flex-col items-center gap-4 px-4 text-center">
             <div class="relative w-14 h-14 sm:w-16 sm:h-16">
-                <div class="absolute inset-0 rounded-full border-4 border-slate-200"></div>
-                <div class="absolute inset-0 rounded-full border-4 border-indigo-600 border-t-transparent animate-spin"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-[#E7E5E4]"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-[#EA580C] border-t-transparent animate-spin"></div>
             </div>
-            <p class="text-xs font-bold text-slate-600 uppercase tracking-widest animate-pulse">Loading KharchaGraph...</p>
+            <p class="text-xs font-bold text-[#78716C] uppercase tracking-widest animate-pulse">Loading KharchaGraph...</p>
         </div>
     </div>
 
@@ -304,7 +304,7 @@
                 <div class="h-24 shimmer-bg rounded-3xl"></div>
                 <div class="h-24 shimmer-bg rounded-3xl"></div>
             </div>
-            <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="bg-white border border-[#E7E5E4] rounded-3xl p-6 sm:p-8 space-y-6">
                 <div class="h-6 shimmer-bg rounded-xl w-1/3 sm:w-1/4"></div>
                 <div class="space-y-3">
                     <div class="h-4 shimmer-bg rounded-lg"></div>
@@ -319,7 +319,7 @@
         {% if messages %}
             <div class="mb-5 sm:mb-6 space-y-2">
                 {% for message in messages %}
-                    <div class="p-3.5 sm:p-4 rounded-2xl border text-xs font-bold shadow-sm {% if message.tags == 'error' %}bg-rose-50 border-rose-100 text-rose-700{% elif message.tags == 'warning' %}bg-amber-50 border-amber-100 text-amber-800{% else %}bg-emerald-50 border-emerald-100 text-emerald-700{% endif %}">
+                    <div class="p-3.5 sm:p-4 rounded-2xl border text-xs font-bold shadow-sm {% if message.tags == 'error' %}bg-rose-50 border-rose-200 text-rose-700{% elif message.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-800{% else %}bg-[#F0FDF4] border-[#BBF7D0] text-[#15803D]{% endif %}">
                         {{ message }}
                     </div>
                 {% endfor %}
@@ -329,7 +329,7 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="bg-white border-t border-slate-100 py-10 sm:py-12 mt-8 sm:mt-12">
+    <footer class="bg-white border-t border-[#E7E5E4] py-10 sm:py-12 mt-8 sm:mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="space-y-4 sm:col-span-2 lg:col-span-1">
@@ -339,40 +339,40 @@
                             alt="KharchaGraph logo"
                             class="h-8 w-auto object-contain"
                         >
-                        <span class="text-xl font-black text-slate-900 tracking-tight">Kharcha<span class="text-indigo-600 italic">Graph</span></span>
+                        <span class="text-xl font-black text-[#1C1917] tracking-tight">Kharcha<span class="text-[#EA580C]">Graph</span></span>
                     </div>
-                    <p class="text-slate-500 text-sm leading-relaxed">
-                        Smart Expense Tracker for Daily Kharcha, Budget, and Savings Planning. Manage your money efficiently.
+                    <p class="text-[#78716C] text-sm leading-relaxed">
+                        Smart Expense Tracker for Daily Kharcha, Budget, and Savings Planning. Manage your money calmly and simply.
                     </p>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 sm:mb-4">Platform</h4>
+                    <h4 class="text-sm font-bold text-[#1C1917] uppercase tracking-wider mb-3 sm:mb-4">Platform</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="{% url 'features' %}" class="text-slate-500 hover:text-emerald-600 no-underline">Features</a></li>
-                        <li><a href="{% url 'about_me' %}" class="text-slate-500 hover:text-emerald-600 no-underline">About Us</a></li>
-                        <li><a href="{% if request.user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}" class="text-slate-500 hover:text-emerald-600 no-underline">Dashboard</a></li>
+                        <li><a href="{% url 'features' %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">Features</a></li>
+                        <li><a href="{% url 'about_me' %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">About Us</a></li>
+                        <li><a href="{% if request.user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">Dashboard</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 sm:mb-4">Support &amp; Help</h4>
+                    <h4 class="text-sm font-bold text-[#1C1917] uppercase tracking-wider mb-3 sm:mb-4">Support &amp; Help</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="{% url 'faq' %}" class="text-slate-500 hover:text-emerald-600 no-underline">FAQ / Help Center</a></li>
-                        <li><a href="{% url 'contact' %}" class="text-slate-500 hover:text-emerald-600 no-underline">Contact Support</a></li>
-                        <li><a href="{% url 'terms' %}" class="text-slate-500 hover:text-emerald-600 no-underline">Terms of Service</a></li>
-                        <li><a href="{% url 'privacy' %}" class="text-slate-500 hover:text-emerald-600 no-underline">Privacy Policy</a></li>
+                        <li><a href="{% url 'faq' %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">FAQ / Help Center</a></li>
+                        <li><a href="{% url 'contact' %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">Contact Support</a></li>
+                        <li><a href="{% url 'terms' %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">Terms of Service</a></li>
+                        <li><a href="{% url 'privacy' %}" class="text-[#78716C] hover:text-[#EA580C] no-underline">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 sm:mb-4">Developer</h4>
+                    <h4 class="text-sm font-bold text-[#1C1917] uppercase tracking-wider mb-3 sm:mb-4">Developer</h4>
                     <ul class="space-y-2 text-sm">
-                        <li class="text-slate-500">Prabhakar Kr Singh</li>
-                        <li><a href="https://github.com/prabhakarsingh2007" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 no-underline"><i class="fab fa-github mr-1"></i> GitHub</a></li>
-                        <li><a href="https://in.linkedin.com/in/prabhakar-singh-7880b9323" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 no-underline"><i class="fab fa-linkedin mr-1"></i> LinkedIn</a></li>
+                        <li class="text-[#78716C]">Prabhakar Kr Singh</li>
+                        <li><a href="https://github.com/prabhakarsingh2007" target="_blank" rel="noopener noreferrer" class="text-[#78716C] hover:text-[#EA580C] no-underline"><i class="fab fa-github mr-1"></i> GitHub</a></li>
+                        <li><a href="https://in.linkedin.com/in/prabhakar-singh-7880b9323" target="_blank" rel="noopener noreferrer" class="text-[#78716C] hover:text-[#EA580C] no-underline"><i class="fab fa-linkedin mr-1"></i> LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="mt-8 pt-6 sm:pt-8 border-t border-slate-100 text-center">
-                <p class="text-slate-400 text-xs leading-relaxed">
+            <div class="mt-8 pt-6 sm:pt-8 border-t border-[#F5F5F4] text-center">
+                <p class="text-[#A8A29E] text-xs leading-relaxed">
                     © 2026 KharchaGraph. All rights reserved. Designed &amp; Developed by Prabhakar Kr Singh. Guided by Sadique Hussain.
                 </p>
             </div>
@@ -380,66 +380,66 @@
     </footer>
 
     <!-- Mobile & Tablet Slide-up Navigation Sheet (More Menu) -->
-    <div id="mobile-more-backdrop" onclick="closeMobileSheet()" class="lg:hidden fixed inset-0 z-[105] bg-slate-900/40 backdrop-blur-xs hidden transition-opacity duration-200 opacity-0"></div>
-    <div id="mobile-more-sheet" class="lg:hidden fixed inset-x-0 bottom-0 z-[110] bg-white rounded-t-3xl border-t border-slate-100 shadow-2xl transform translate-y-full transition-transform duration-300 ease-out pb-24">
+    <div id="mobile-more-backdrop" onclick="closeMobileSheet()" class="lg:hidden fixed inset-0 z-[105] bg-stone-900/25 backdrop-blur-xs hidden transition-opacity duration-200 opacity-0"></div>
+    <div id="mobile-more-sheet" class="lg:hidden fixed inset-x-0 bottom-0 z-[110] bg-white rounded-t-3xl border-t border-[#E7E5E4] shadow-2xl transform translate-y-full transition-transform duration-300 ease-out pb-24">
         <div class="max-w-lg mx-auto px-5 pt-3 pb-4">
-            <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
+            <div class="w-12 h-1.5 bg-[#E7E5E4] rounded-full mx-auto mb-4"></div>
             <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-black uppercase tracking-widest text-slate-400">Quick Navigation</span>
-                <button type="button" onclick="closeMobileSheet()" aria-label="Close menu" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+                <span class="text-xs font-black uppercase tracking-widest text-[#78716C]">Quick Navigation</span>
+                <button type="button" onclick="closeMobileSheet()" aria-label="Close menu" class="w-8 h-8 rounded-full bg-[#F5F2EC] text-[#57534E] flex items-center justify-center">
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
             {% if request.user.is_authenticated %}
             <div class="grid grid-cols-3 gap-2.5 text-center">
-                <a href="{% url 'set_budget' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'set_budget' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'set_budget' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'set_budget' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-wallet text-base"></i>
                     <span class="text-[11px] font-bold">Budget</span>
                 </a>
-                <a href="{% url 'manage_categories' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'manage_categories' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'manage_categories' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'manage_categories' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-tags text-base"></i>
                     <span class="text-[11px] font-bold">Categories</span>
                 </a>
-                <a href="{% url 'recurring_expenses' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'recurring_expenses' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'recurring_expenses' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'recurring_expenses' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-arrows-rotate text-base"></i>
                     <span class="text-[11px] font-bold">Recurring</span>
                 </a>
-                <a href="{% url 'export_csv' %}" data-no-loader="true" class="p-3 rounded-2xl border bg-emerald-50 border-emerald-100 text-emerald-700 no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'export_csv' %}" data-no-loader="true" class="p-3 rounded-2xl border bg-[#F0FDF4] border-[#BBF7D0] text-[#16A34A] no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-file-csv text-base"></i>
                     <span class="text-[11px] font-bold">Export CSV</span>
                 </a>
-                <a href="{% url 'about_me' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'about_me' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'about_me' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'about_me' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-circle-info text-base"></i>
                     <span class="text-[11px] font-bold">About</span>
                 </a>
-                <a href="{% url 'logout' %}" class="p-3 rounded-2xl border bg-rose-50 border-rose-100 text-rose-600 no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'logout' %}" class="p-3 rounded-2xl border bg-rose-50 border-rose-200 text-rose-600 no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-sign-out-alt text-base"></i>
                     <span class="text-[11px] font-bold">Logout</span>
                 </a>
             </div>
             {% else %}
             <div class="grid grid-cols-3 gap-2.5 text-center">
-                <a href="{% url 'about_me' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'about_me' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'about_me' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'about_me' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-circle-info text-base"></i>
                     <span class="text-[11px] font-bold">About</span>
                 </a>
-                <a href="{% url 'contact' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'contact' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'contact' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'contact' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-envelope text-base"></i>
                     <span class="text-[11px] font-bold">Contact</span>
                 </a>
-                <a href="{% url 'login' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'login' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'login' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'login' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-right-to-bracket text-base"></i>
                     <span class="text-[11px] font-bold">Login</span>
                 </a>
-                <a href="{% url 'signup' %}" class="p-3 rounded-2xl border bg-indigo-600 border-indigo-600 text-white no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'signup' %}" class="p-3 rounded-2xl border bg-[#EA580C] border-[#EA580C] text-white no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-user-plus text-base"></i>
                     <span class="text-[11px] font-bold">Sign Up</span>
                 </a>
-                <a href="{% url 'terms' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'terms' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'terms' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'terms' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-file-contract text-base"></i>
                     <span class="text-[11px] font-bold">Terms</span>
                 </a>
-                <a href="{% url 'privacy' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'privacy' %}bg-indigo-50 border-indigo-200 text-indigo-700{% else %}bg-slate-50 border-slate-100 text-slate-700{% endif %} no-underline flex flex-col items-center gap-1.5">
+                <a href="{% url 'privacy' %}" class="p-3 rounded-2xl border {% if request.resolver_match.url_name == 'privacy' %}bg-[#FFF7ED] border-[#FED7AA] text-[#EA580C]{% else %}bg-[#FAF8F5] border-[#E7E5E4] text-[#44403C]{% endif %} no-underline flex flex-col items-center gap-1.5">
                     <i class="fas fa-shield-halved text-base"></i>
                     <span class="text-[11px] font-bold">Privacy</span>
                 </a>
@@ -449,59 +449,59 @@
     </div>
 
     <!-- Universal Mobile & Tablet Bottom Navbar -->
-    <nav aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-[120] bg-white/95 backdrop-blur-xl border-t border-slate-200/80 shadow-[0_-8px_30px_rgba(15,23,42,0.08)] px-2 pt-2 pb-safe">
+    <nav aria-label="Mobile Bottom Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-[120] bg-white/95 backdrop-blur-xl border-t border-[#E7E5E4] shadow-[0_-6px_24px_rgba(28,25,23,0.06)] px-2 pt-2 pb-safe">
         <div class="max-w-lg mx-auto grid grid-cols-5 items-end">
             {% if request.user.is_authenticated %}
-            <a href="{% url 'dashboard' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'dashboard' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} no-underline">
+            <a href="{% url 'dashboard' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'dashboard' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} no-underline">
                 <i class="fas fa-house-chimney text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">Home</span>
             </a>
 
-            <a href="{% url 'search' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'search' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} no-underline">
+            <a href="{% url 'search' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'search' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} no-underline">
                 <i class="fas fa-receipt text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">History</span>
             </a>
 
             <a href="{% url 'add_expense' %}" class="flex flex-col items-center justify-center -mt-6 no-underline group">
-                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-200 border-4 border-[#f8fafc] flex items-center justify-center text-lg group-active:scale-95 transition-transform">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-lg shadow-orange-200 border-4 border-[#FAF8F5] flex items-center justify-center text-lg group-active:scale-95 transition-all">
                     <i class="fas fa-plus"></i>
                 </div>
-                <span class="text-[10px] font-extrabold tracking-tight mt-0.5 {% if request.resolver_match.url_name == 'add_expense' %}text-indigo-600{% else %}text-slate-500{% endif %}">Add</span>
+                <span class="text-[10px] font-extrabold tracking-tight mt-0.5 {% if request.resolver_match.url_name == 'add_expense' %}text-[#EA580C]{% else %}text-[#57534E]{% endif %}">Add</span>
             </a>
 
-            <a href="{% url 'report' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'report' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} no-underline">
+            <a href="{% url 'report' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'report' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} no-underline">
                 <i class="fas fa-chart-pie text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">Stats</span>
             </a>
 
-            <button type="button" onclick="toggleMobileSheet()" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name in 'set_budget manage_categories recurring_expenses about_me' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} bg-transparent border-0 cursor-pointer">
+            <button type="button" onclick="toggleMobileSheet()" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name in 'set_budget manage_categories recurring_expenses about_me' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} bg-transparent border-0 cursor-pointer">
                 <i class="fas fa-th-large text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">More</span>
             </button>
             {% else %}
-            <a href="{% url 'home' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'home' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} no-underline">
+            <a href="{% url 'home' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'home' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} no-underline">
                 <i class="fas fa-house text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">Home</span>
             </a>
 
-            <a href="{% url 'features' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'features' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} no-underline">
+            <a href="{% url 'features' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'features' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} no-underline">
                 <i class="fas fa-layer-group text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">Features</span>
             </a>
 
             <a href="{% url 'signup' %}" class="flex flex-col items-center justify-center -mt-6 no-underline group">
-                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white shadow-lg shadow-indigo-200 border-4 border-[#f8fafc] flex items-center justify-center text-lg group-active:scale-95 transition-transform">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-lg shadow-orange-200 border-4 border-[#FAF8F5] flex items-center justify-center text-lg group-active:scale-95 transition-all">
                     <i class="fas fa-rocket"></i>
                 </div>
-                <span class="text-[10px] font-extrabold tracking-tight mt-0.5 {% if request.resolver_match.url_name == 'signup' %}text-indigo-600{% else %}text-slate-600{% endif %}">Start</span>
+                <span class="text-[10px] font-extrabold tracking-tight mt-0.5 {% if request.resolver_match.url_name == 'signup' %}text-[#EA580C]{% else %}text-[#57534E]{% endif %}">Start</span>
             </a>
 
-            <a href="{% url 'faq' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'faq' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} no-underline">
+            <a href="{% url 'faq' %}" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name == 'faq' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} no-underline">
                 <i class="fas fa-circle-question text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">FAQ</span>
             </a>
 
-            <button type="button" onclick="toggleMobileSheet()" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name in 'login about_me contact terms privacy' %}text-indigo-600{% else %}text-slate-400 hover:text-slate-600{% endif %} bg-transparent border-0 cursor-pointer">
+            <button type="button" onclick="toggleMobileSheet()" class="flex flex-col items-center justify-center gap-1 py-1 transition-colors {% if request.resolver_match.url_name in 'login about_me contact terms privacy' %}text-[#EA580C]{% else %}text-[#78716C] hover:text-[#1C1917]{% endif %} bg-transparent border-0 cursor-pointer">
                 <i class="fas fa-th-large text-lg"></i>
                 <span class="text-[10px] font-extrabold tracking-tight">Menu</span>
             </button>

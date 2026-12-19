@@ -10,111 +10,113 @@
     <div class="pt-2 sm:pt-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sm:mb-8">
             <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">KharchaGraph Dashboard</h1>
-                <p class="text-slate-500 text-xs sm:text-sm font-medium">Welcome back, track your daily limits here.</p>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-[#1C1917] tracking-tight">KharchaGraph Dashboard</h1>
+                <p class="text-[#78716C] text-xs sm:text-sm font-medium">Welcome back, track your daily limits calmly here.</p>
             </div>
             <div class="grid grid-cols-2 md:flex gap-2.5 sm:gap-3">
-                <a href="{% url 'add_expense' %}" class="inline-flex justify-center items-center px-3.5 sm:px-4 py-2.5 bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl hover:bg-slate-50 transition-all shadow-sm no-underline">
-                    <i class="fas fa-plus mr-2 text-xs"></i> Add Expense
+                <a href="{% url 'add_expense' %}" class="inline-flex justify-center items-center px-3.5 sm:px-4 py-2.5 bg-white border border-[#E7E5E4] text-[#1C1917] text-xs sm:text-sm font-semibold rounded-xl hover:bg-[#FAF8F5] transition-all shadow-xs no-underline">
+                    <i class="fas fa-plus mr-2 text-xs text-[#EA580C]"></i> Add Expense
                 </a>
-                <a href="{% url 'set_budget' %}" class="inline-flex justify-center items-center px-3.5 sm:px-4 py-2.5 bg-indigo-600 text-white text-xs sm:text-sm font-semibold rounded-xl hover:bg-indigo-700 transition-all shadow-md shadow-indigo-200 no-underline">
+                <a href="{% url 'set_budget' %}" class="inline-flex justify-center items-center px-3.5 sm:px-4 py-2.5 bg-[#EA580C] text-white text-xs sm:text-sm font-semibold rounded-xl hover:bg-[#C2410C] transition-all shadow-xs no-underline">
                     <i class="fas fa-wallet mr-2 text-xs"></i> Set Budget
                 </a>
             </div>
         </div>
 
-        <div class="relative overflow-hidden bg-indigo-600 rounded-3xl sm:rounded-[2rem] p-6 sm:p-8 md:p-12 shadow-2xl shadow-indigo-200 mb-6 sm:mb-8">
-            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+        <!-- Clean Light Overview Card -->
+        <div class="bg-white border border-[#E7E5E4] rounded-3xl p-6 sm:p-8 md:p-10 shadow-xs mb-6 sm:mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
                 <div class="max-w-2xl">
-                    <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
+                    <span class="inline-block px-3 py-1 bg-[#FFF7ED] border border-[#FED7AA] rounded-full text-[#EA580C] text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4">
                         {{ current_month_label }} Overview
                     </span>
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2 sm:mb-4 leading-tight">Smart Expense Control</h2>
-                    <p class="text-indigo-100 text-sm sm:text-lg opacity-90">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-[#1C1917] mb-2 sm:mb-3 leading-tight">Smart Expense Control</h2>
+                    <p class="text-[#57534E] text-sm sm:text-base md:text-lg">
                         {% if has_monthly_budget %}
-                            Your daily tracking is live. Stay within the green zone to save more!
+                            Your daily tracking is live. Stay within the safe green zone to save more!
                         {% else %}
-                            Please set a monthly budget to unlock advanced AI tracking.
+                            Please set a monthly budget to unlock daily limit &amp; smart tracking.
                         {% endif %}
                     </p>
                 </div>
-                <div class="text-left lg:text-right border-t border-white/10 lg:border-0 pt-5 lg:pt-0">
-                    <p class="text-indigo-200 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1">Monthly Budget</p>
-                    <p class="text-3xl sm:text-5xl font-black text-white break-words">₹{{ pocket_monthly_budget|floatformat:0 }}</p>
+                <div class="bg-[#FAF8F5] border border-[#E7E5E4] rounded-2xl p-5 sm:p-6 lg:min-w-[260px] text-left lg:text-right">
+                    <p class="text-[#78716C] text-xs font-bold uppercase tracking-wider mb-1">Monthly Budget</p>
+                    <p class="text-3xl sm:text-4xl md:text-5xl font-black text-[#EA580C] break-words">₹{{ pocket_monthly_budget|floatformat:0 }}</p>
                 </div>
             </div>
-            <div class="absolute top-[-20%] right-[-10%] w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-[-20%] left-[-5%] w-48 h-48 bg-indigo-400/20 rounded-full blur-2xl"></div>
         </div>
 
+        <!-- 4 Metric Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
-            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Daily Limit</p>
-                <p class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 truncate">₹{{ daily_limit|floatformat:0 }}</p>
+            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+                <p class="text-[#78716C] text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Daily Limit</p>
+                <p class="text-lg sm:text-xl md:text-2xl font-extrabold text-[#1C1917] truncate">₹{{ daily_limit|floatformat:0 }}</p>
             </div>
-            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Today Spent</p>
-                <p class="text-lg sm:text-xl md:text-2xl font-bold text-indigo-600 truncate">₹{{ today_expense|floatformat:0 }}</p>
+            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+                <p class="text-[#78716C] text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Today Spent</p>
+                <p class="text-lg sm:text-xl md:text-2xl font-extrabold text-[#EA580C] truncate">₹{{ today_expense|floatformat:0 }}</p>
             </div>
-            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Remaining</p>
-                <p class="text-lg sm:text-xl md:text-2xl font-bold {% if pocket_remaining < 0 %}text-rose-500{% else %}text-emerald-500{% endif %} truncate">₹{{ pocket_remaining|floatformat:0 }}</p>
+            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+                <p class="text-[#78716C] text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Remaining</p>
+                <p class="text-lg sm:text-xl md:text-2xl font-extrabold {% if pocket_remaining < 0 %}text-rose-600{% else %}text-[#16A34A]{% endif %} truncate">₹{{ pocket_remaining|floatformat:0 }}</p>
             </div>
-            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Total Spent</p>
-                <p class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 truncate">₹{{ total_expense|floatformat:0 }}</p>
+            <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+                <p class="text-[#78716C] text-[10px] font-bold uppercase tracking-widest mb-1.5 sm:mb-2">Total Spent</p>
+                <p class="text-lg sm:text-xl md:text-2xl font-extrabold text-[#1C1917] truncate">₹{{ total_expense|floatformat:0 }}</p>
             </div>
         </div>
 
-        <div class="bg-white p-5 sm:p-6 md:p-8 rounded-3xl sm:rounded-[2rem] border border-slate-100 shadow-sm mb-6 sm:mb-8">
+        <!-- Daily Limit Progress -->
+        <div class="bg-white p-5 sm:p-6 md:p-8 rounded-3xl border border-[#E7E5E4] shadow-xs mb-6 sm:mb-8">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
                 <div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-800">Usage Analytics</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium">{{ daily_status_message }}</p>
+                    <h3 class="text-base sm:text-lg font-bold text-[#1C1917]">Usage Analytics</h3>
+                    <p class="text-xs sm:text-sm text-[#57534E] font-medium">{{ daily_status_message }}</p>
                 </div>
-                <div class="bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-100">
-                    <span class="text-xl sm:text-2xl font-black text-slate-800">{{ daily_usage_percent|floatformat:0 }}%</span>
-                    <span class="text-[10px] sm:text-xs text-slate-400 font-bold uppercase ml-1">Limit used</span>
+                <div class="bg-[#FAF8F5] px-3.5 py-2 rounded-xl border border-[#E7E5E4]">
+                    <span class="text-xl sm:text-2xl font-black text-[#1C1917]">{{ daily_usage_percent|floatformat:0 }}%</span>
+                    <span class="text-[10px] sm:text-xs text-[#78716C] font-bold uppercase ml-1">Limit used</span>
                 </div>
             </div>
-            <div class="w-full bg-slate-100 h-3.5 sm:h-4 rounded-full overflow-hidden mb-4">
-                <div id="daily-usage-bar" class="h-full rounded-full transition-all duration-700 {% if is_daily_over %}bg-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.4)]{% else %}bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.4)]{% endif %}"></div>
+            <div class="w-full bg-[#F5F2EC] h-3.5 sm:h-4 rounded-full overflow-hidden mb-4">
+                <div id="daily-usage-bar" class="h-full rounded-full transition-all duration-700 {% if is_daily_over %}bg-rose-500{% else %}bg-[#16A34A]{% endif %}"></div>
             </div>
-            <div class="flex items-start sm:items-center gap-3 bg-indigo-50/50 p-3.5 sm:p-4 rounded-2xl border border-indigo-100/50">
-                <div class="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600">
-                    <i class="fas fa-robot"></i>
+            <div class="flex items-start sm:items-center gap-3 bg-[#FFF7ED] p-3.5 sm:p-4 rounded-2xl border border-[#FED7AA]">
+                <div class="flex-shrink-0 w-8 h-8 bg-white rounded-lg flex items-center justify-center text-[#EA580C] border border-[#FED7AA]">
+                    <i class="fas fa-lightbulb"></i>
                 </div>
-                <p class="text-xs sm:text-sm text-indigo-700 font-medium"><strong>AI Tip:</strong> {{ pocket_ai_message }}</p>
+                <p class="text-xs sm:text-sm text-[#9A3412] font-medium"><strong>Tip:</strong> {{ pocket_ai_message }}</p>
             </div>
         </div>
 
+        <!-- Recent Transactions & Category Allocations -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-            <div class="lg:col-span-2 bg-white rounded-3xl sm:rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden">
-                <div class="p-5 sm:p-6 border-b border-slate-50 flex justify-between items-center">
-                    <h3 class="font-bold text-slate-800 text-base sm:text-lg">Recent Transactions</h3>
-                    <a href="{% url 'search' %}" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 transition-colors uppercase tracking-widest no-underline">History</a>
+            <div class="lg:col-span-2 bg-white rounded-3xl border border-[#E7E5E4] shadow-xs overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-[#F5F5F4] flex justify-between items-center">
+                    <h3 class="font-bold text-[#1C1917] text-base sm:text-lg">Recent Transactions</h3>
+                    <a href="{% url 'search' %}" class="text-xs font-bold text-[#EA580C] hover:text-[#C2410C] transition-colors uppercase tracking-widest no-underline">History</a>
                 </div>
 
                 <!-- Mobile Card List -->
-                <div class="sm:hidden divide-y divide-slate-100">
+                <div class="sm:hidden divide-y divide-[#F5F5F4]">
                     {% for expense in expenses %}
                     <div class="p-4 flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="font-bold text-slate-800 text-sm truncate">{{ expense.description|default:expense.note|default:'General' }}</p>
+                            <p class="font-bold text-[#1C1917] text-sm truncate">{{ expense.description|default:expense.note|default:'General' }}</p>
                             <div class="flex flex-wrap items-center gap-2 mt-1">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF8F5] border border-[#E7E5E4] text-[#57534E]">
                                     {{ expense.category }}
                                 </span>
-                                <span class="text-[10px] text-slate-400 font-medium uppercase">{{ expense.date|date:'d M' }} • {{ expense.get_payment_type_display }}</span>
+                                <span class="text-[10px] text-[#78716C] font-medium uppercase">{{ expense.date|date:'d M' }} • {{ expense.get_payment_type_display }}</span>
                             </div>
                         </div>
                         <div class="text-right flex-shrink-0">
-                            <p class="font-black text-slate-900 text-sm">₹{{ expense.amount|floatformat:0 }}</p>
-                            <a href="{% url 'edit_expense' expense.id %}" class="text-[10px] font-bold text-indigo-600 no-underline">Edit</a>
+                            <p class="font-black text-[#1C1917] text-sm">₹{{ expense.amount|floatformat:0 }}</p>
+                            <a href="{% url 'edit_expense' expense.id %}" class="text-[10px] font-bold text-[#EA580C] no-underline">Edit</a>
                         </div>
                     </div>
                     {% empty %}
-                    <p class="p-8 text-center text-slate-400 text-sm font-medium">No transactions found.</p>
+                    <p class="p-8 text-center text-[#78716C] text-sm font-medium">No transactions found.</p>
                     {% endfor %}
                 </div>
 
@@ -122,61 +124,61 @@
                 <div class="hidden sm:block overflow-x-auto">
                     <table class="w-full text-left">
                         <thead>
-                            <tr class="bg-slate-50/50">
-                                <th class="px-6 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Transaction</th>
-                                <th class="px-6 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Category</th>
-                                <th class="px-6 py-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Amount</th>
+                            <tr class="bg-[#FAF8F5] border-b border-[#F5F5F4]">
+                                <th class="px-6 py-4 text-[10px] font-bold text-[#78716C] uppercase tracking-widest">Transaction</th>
+                                <th class="px-6 py-4 text-[10px] font-bold text-[#78716C] uppercase tracking-widest">Category</th>
+                                <th class="px-6 py-4 text-[10px] font-bold text-[#78716C] uppercase tracking-widest text-right">Amount</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-50">
+                        <tbody class="divide-y divide-[#F5F5F4]">
                             {% for expense in expenses %}
-                            <tr class="hover:bg-slate-50/50 transition-colors">
+                            <tr class="hover:bg-[#FAF8F5] transition-colors">
                                 <td class="px-6 py-4">
-                                    <p class="font-bold text-slate-700">{{ expense.description|default:expense.note|default:'General'|truncatechars:30 }}</p>
-                                    <p class="text-[10px] text-slate-400 font-medium uppercase tracking-tight">{{ expense.date|date:'d M, Y' }} • {{ expense.get_payment_type_display }}</p>
+                                    <p class="font-bold text-[#1C1917]">{{ expense.description|default:expense.note|default:'General'|truncatechars:30 }}</p>
+                                    <p class="text-[10px] text-[#78716C] font-medium uppercase tracking-tight">{{ expense.date|date:'d M, Y' }} • {{ expense.get_payment_type_display }}</p>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 uppercase">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#FAF8F5] border border-[#E7E5E4] text-[#44403C] uppercase">
                                         {{ expense.category }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <p class="font-black text-slate-900">₹{{ expense.amount|floatformat:0 }}</p>
+                                    <p class="font-black text-[#1C1917]">₹{{ expense.amount|floatformat:0 }}</p>
                                 </td>
                             </tr>
                             {% empty %}
-                            <tr><td colspan="3" class="p-12 text-center text-slate-400 text-sm font-medium">No transactions found.</td></tr>
+                            <tr><td colspan="3" class="p-12 text-center text-[#78716C] text-sm font-medium">No transactions found.</td></tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="bg-white rounded-3xl sm:rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden">
-                <div class="p-5 sm:p-6 border-b border-slate-50">
-                    <h3 class="font-bold text-slate-800 text-base sm:text-lg">Active Category Allocations</h3>
-                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">{{ active_allocations_count }} Active This Month</p>
+            <div class="bg-white rounded-3xl border border-[#E7E5E4] shadow-xs overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-[#F5F5F4]">
+                    <h3 class="font-bold text-[#1C1917] text-base sm:text-lg">Active Category Allocations</h3>
+                    <p class="text-[10px] font-bold text-[#78716C] uppercase tracking-widest mt-1">{{ active_allocations_count }} Active This Month</p>
                 </div>
                 <div class="p-5 sm:p-6 space-y-5 sm:space-y-6">
                     {% for row in budget_vs_actual %}
                     <div class="group">
                         <div class="flex justify-between items-center mb-2 gap-2">
-                            <span class="text-sm font-bold text-slate-700 truncate">{{ row.category.name }}</span>
-                            <span class="text-[10px] font-bold {% if row.is_overspent %}text-rose-500{% else %}text-emerald-500{% endif %} uppercase tracking-widest bg-slate-50 px-2 py-1 rounded flex-shrink-0">
+                            <span class="text-sm font-bold text-[#1C1917] truncate">{{ row.category.name }}</span>
+                            <span class="text-[10px] font-bold {% if row.is_overspent %}text-rose-600 bg-rose-50{% else %}text-[#16A34A] bg-[#F0FDF4]{% endif %} uppercase tracking-widest px-2 py-1 rounded flex-shrink-0">
                                 {% if row.is_overspent %}Over{% else %}Safe{% endif %}
                             </span>
                         </div>
-                        <div class="w-full bg-slate-100 h-2 rounded-full mb-1 overflow-hidden">
-                            <div class="h-full rounded-full max-w-full {% if row.is_overspent %}bg-rose-400{% else %}bg-indigo-400{% endif %}"
+                        <div class="w-full bg-[#F5F2EC] h-2 rounded-full mb-1 overflow-hidden">
+                            <div class="h-full rounded-full max-w-full {% if row.is_overspent %}bg-rose-500{% else %}bg-[#EA580C]{% endif %}"
                                  style="width: {% if row.budget > 0 %}{% widthratio row.spent row.budget 100 %}{% else %}0{% endif %}%"></div>
                         </div>
-                        <div class="flex justify-between text-[10px] font-bold text-slate-400 tracking-tighter uppercase">
+                        <div class="flex justify-between text-[10px] font-bold text-[#78716C] tracking-tighter uppercase">
                             <span>Spent ₹{{ row.spent|floatformat:0 }}</span>
                             <span>Limit ₹{{ row.budget|floatformat:0 }}</span>
                         </div>
                     </div>
                     {% empty %}
-                    <p class="text-center text-slate-400 text-sm py-8 sm:py-12 font-medium">No budgets set.</p>
+                    <p class="text-center text-[#78716C] text-sm py-8 sm:py-12 font-medium">No budgets set.</p>
                     {% endfor %}
                 </div>
             </div>

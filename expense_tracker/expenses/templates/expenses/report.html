@@ -10,68 +10,68 @@
     
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
         <div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Analytics</h2>
-            <p class="text-slate-500 text-xs sm:text-sm font-medium italic">Deep dive into your spending habits</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight">Analytics</h2>
+            <p class="text-[#78716C] text-xs sm:text-sm font-medium italic">Deep dive into your spending habits</p>
         </div>
-        <a href="{% url 'dashboard' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-600 px-4 sm:px-5 py-2.5 rounded-2xl font-bold text-xs hover:bg-slate-50 transition-all no-underline self-start sm:self-auto">
+        <a href="{% url 'dashboard' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-[#E7E5E4] text-[#44403C] px-4 sm:px-5 py-2.5 rounded-2xl font-bold text-xs hover:bg-[#FAF8F5] transition-all no-underline self-start sm:self-auto">
             <i class="fas fa-arrow-left"></i> Back to Dashboard
         </a>
     </div>
 
-    <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-12 text-white shadow-2xl shadow-indigo-200 mb-6 sm:mb-10 relative overflow-hidden">
-        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
+    <div class="bg-white border border-[#E7E5E4] rounded-3xl p-6 sm:p-8 md:p-10 shadow-xs mb-6 sm:mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
             <div>
-                <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-[10px] font-black uppercase tracking-widest mb-3 sm:mb-4">Smart Insights</span>
-                <h3 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Your spending is <br class="hidden sm:inline">under control.</h3>
-                <p class="mt-3 sm:mt-4 text-indigo-100 text-xs sm:text-sm font-medium opacity-80 max-w-sm">
+                <span class="inline-block px-3 py-1 bg-[#FFF7ED] border border-[#FED7AA] rounded-full text-[#EA580C] text-[10px] font-black uppercase tracking-widest mb-3 sm:mb-4">Smart Insights</span>
+                <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-[#1C1917] leading-tight">Your spending is <br class="hidden sm:inline">clear and organized.</h3>
+                <p class="mt-3 sm:mt-4 text-[#57534E] text-xs sm:text-sm font-medium max-w-sm">
                     Aapne pichle mahine ke muqable categories ko acche se manage kiya hai. Keep it up!
                 </p>
             </div>
-            <div class="w-full md:w-auto bg-white/10 backdrop-blur-xl border border-white/20 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] md:min-w-[240px]">
-                <p class="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-200 mb-1">Total All-time Spend</p>
-                <h4 class="text-3xl sm:text-4xl font-black tracking-tighter break-words">₹{{ total_expense|floatformat:0 }}</h4>
-                <div class="mt-3 sm:mt-4 flex items-center gap-2 text-xs font-bold text-emerald-300">
+            <div class="w-full md:w-auto bg-[#FAF8F5] border border-[#E7E5E4] p-5 sm:p-7 rounded-2xl md:min-w-[240px]">
+                <p class="text-[10px] font-black uppercase tracking-[0.2em] text-[#78716C] mb-1">Total All-time Spend</p>
+                <h4 class="text-3xl sm:text-4xl font-black tracking-tighter text-[#EA580C] break-words">₹{{ total_expense|floatformat:0 }}</h4>
+                <div class="mt-3 sm:mt-4 flex items-center gap-2 text-xs font-bold text-[#16A34A]">
                     <i class="fas fa-arrow-trend-up"></i>
                     <span>Tracking {{ months_tracked }} Months</span>
                 </div>
             </div>
         </div>
-        <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-10">
-        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Latest Month</p>
-            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">₹{{ latest_month_total|floatformat:0 }}</h5>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+            <p class="text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1">Latest Month</p>
+            <h5 class="text-lg sm:text-xl font-bold text-[#1C1917] tracking-tight truncate">₹{{ latest_month_total|floatformat:0 }}</h5>
         </div>
-        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Categories</p>
-            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">{{ total_categories_used }} Active</h5>
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+            <p class="text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1">Categories</p>
+            <h5 class="text-lg sm:text-xl font-bold text-[#1C1917] tracking-tight truncate">{{ total_categories_used }} Active</h5>
         </div>
-        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Avg / Month</p>
-            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">₹12,450</h5> </div>
-        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm">
-            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Frequency</p>
-            <h5 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight truncate">Daily</h5>
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+            <p class="text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1">Avg / Month</p>
+            <h5 class="text-lg sm:text-xl font-bold text-[#1C1917] tracking-tight truncate">₹12,450</h5>
+        </div>
+        <div class="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#E7E5E4] shadow-xs">
+            <p class="text-[10px] font-black text-[#78716C] uppercase tracking-widest mb-1">Frequency</p>
+            <h5 class="text-lg sm:text-xl font-bold text-[#1C1917] tracking-tight truncate">Daily</h5>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-10">
-        <div class="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-[#E7E5E4] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-6 sm:mb-8">
-                <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest">Category Split</h4>
-                <i class="fas fa-chart-pie text-slate-300"></i>
+                <h4 class="font-black text-[#1C1917] uppercase text-xs tracking-widest">Category Split</h4>
+                <i class="fas fa-chart-pie text-[#EA580C]"></i>
             </div>
             <div class="relative flex-1 min-h-[240px] sm:min-h-[300px]">
                 <canvas id="pieChart"></canvas>
             </div>
         </div>
 
-        <div class="bg-white p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-100/50 flex flex-col">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-[#E7E5E4] shadow-xs flex flex-col">
             <div class="flex items-center justify-between mb-6 sm:mb-8">
-                <h4 class="font-black text-slate-800 uppercase text-xs tracking-widest">Monthly Trend</h4>
-                <i class="fas fa-chart-bar text-slate-300"></i>
+                <h4 class="font-black text-[#1C1917] uppercase text-xs tracking-widest">Monthly Trend</h4>
+                <i class="fas fa-chart-bar text-[#16A34A]"></i>
             </div>
             <div class="relative flex-1 min-h-[240px] sm:min-h-[300px]">
                 <canvas id="barChart"></canvas>
@@ -79,32 +79,27 @@
         </div>
     </div>
 
-    <div class="bg-slate-900 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 text-white overflow-hidden relative">
-        <div class="relative z-10">
-            <div class="flex items-center gap-3 mb-8">
-                <div class="w-10 h-10 bg-indigo-500 rounded-2xl flex items-center justify-center shadow-lg shadow-indigo-500/50">
-                    <i class="fas fa-robot text-sm"></i>
-                </div>
-                <h4 class="font-black uppercase tracking-widest text-sm">AI Financial Assistant</h4>
+    <div class="bg-[#FFF7ED] border border-[#FED7AA] rounded-3xl p-6 sm:p-8 md:p-10 text-[#1C1917]">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-[#EA580C] text-white rounded-2xl flex items-center justify-center shadow-xs">
+                <i class="fas fa-lightbulb text-sm"></i>
             </div>
-            
-            <div class="space-y-4">
-                {% for insight in ai_insights %}
-                <div class="flex items-start gap-4 p-5 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all group">
-                    <div class="mt-1 text-indigo-400 group-hover:scale-125 transition-transform">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <p class="text-sm font-medium text-slate-300 leading-relaxed">{{ insight }}</p>
-                </div>
-                {% empty %}
-                <div class="text-center py-10">
-                    <p class="text-slate-500 font-bold italic">Analyzing your data for patterns...</p>
-                </div>
-                {% endfor %}
-            </div>
+            <h4 class="font-black uppercase tracking-widest text-sm text-[#1C1917]">Financial Insights</h4>
         </div>
-        <div class="absolute top-0 right-0 p-10 opacity-10 pointer-events-none">
-            <i class="fas fa-brain text-[12rem]"></i>
+        
+        <div class="space-y-3">
+            {% for insight in ai_insights %}
+            <div class="flex items-start gap-4 p-4 sm:p-5 bg-white border border-[#FED7AA] rounded-2xl">
+                <div class="mt-0.5 text-[#16A34A]">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p class="text-sm font-medium text-[#44403C] leading-relaxed">{{ insight }}</p>
+            </div>
+            {% empty %}
+            <div class="text-center py-8">
+                <p class="text-[#78716C] font-bold italic">Analyzing your data for patterns...</p>
+            </div>
+            {% endfor %}
         </div>
     </div>
 </div>
@@ -117,10 +112,8 @@
     const pieData = JSON.parse(document.getElementById('pie-data').textContent || '[]');
     const monthlyData = JSON.parse(document.getElementById('monthly-data').textContent || '[]');
 
-    // Shared styling
-    const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#f43f5e', '#f59e0b', '#10b981'];
+    const colors = ['#ea580c', '#16a34a', '#d97706', '#0d9488', '#e11d48', '#f97316'];
 
-    // Pie/Doughnut Chart
     if (pieData.length > 0) {
         new Chart(document.getElementById('pieChart'), {
             type: 'doughnut',
@@ -129,21 +122,21 @@
                 datasets: [{
                     data: pieData.map(item => item.total),
                     backgroundColor: colors,
-                    borderWidth: 0,
-                    hoverOffset: 20
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 16
                 }]
             },
             options: {
-                cutout: '75%',
+                cutout: '72%',
                 plugins: {
-                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true, font: { weight: 'bold', size: 11 } } }
+                    legend: { position: 'bottom', labels: { padding: 18, usePointStyle: true, color: '#44403c', font: { weight: 'bold', size: 11 } } }
                 },
                 maintainAspectRatio: false
             }
         });
     }
 
-    // Bar Chart
     if (monthlyData.length > 0) {
         new Chart(document.getElementById('barChart'), {
             type: 'bar',
@@ -152,16 +145,16 @@
                 datasets: [{
                     label: 'Spent',
                     data: monthlyData.map(item => item.total),
-                    backgroundColor: '#6366f1',
-                    borderRadius: 12,
+                    backgroundColor: '#ea580c',
+                    borderRadius: 10,
                     maxBarThickness: 28
                 }]
             },
             options: {
                 plugins: { legend: { display: false } },
                 scales: {
-                    y: { grid: { display: false }, border: { display: false }, ticks: { font: { weight: 'bold' } } },
-                    x: { grid: { display: false }, border: { display: false }, ticks: { font: { weight: 'bold' } } }
+                    y: { grid: { color: '#f5f5f4' }, border: { display: false }, ticks: { color: '#78716c', font: { weight: 'bold' } } },
+                    x: { grid: { display: false }, border: { display: false }, ticks: { color: '#78716c', font: { weight: 'bold' } } }
                 },
                 maintainAspectRatio: false
             }

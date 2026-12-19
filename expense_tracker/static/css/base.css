@@ -1,79 +1,79 @@
 /* ═══════════════════════════════════════════════════════════
-   KharchaGraph – Premium Design System v2
-   Color Palette: Deep Navy + Violet + Emerald
+   KharchaGraph – Warm Paper & Coral Design System
+   Color Palette: Warm Paper (#FAF8F5) + Crisp White + Terracotta Coral (#EA580C) + Sage Green
    ═══════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700&display=swap');
 
 /* ── Design Tokens ───────────────────────────────────────── */
 :root {
-  /* === PRIMARY PALETTE === */
-  --p-50:  #eef2ff;
-  --p-100: #e0e7ff;
-  --p-200: #c7d2fe;
-  --p-400: #818cf8;
-  --p-500: #6366f1;   /* Main brand */
-  --p-600: #4f46e5;
-  --p-700: #4338ca;
-  --p-900: #312e81;
+  /* === PRIMARY PALETTE (WARM CORAL) === */
+  --p-50:  #fff7ed;
+  --p-100: #ffedd5;
+  --p-200: #fed7aa;
+  --p-400: #fb923c;
+  --p-500: #f97316;
+  --p-600: #ea580c;
+  --p-700: #c2410c;
+  --p-900: #7c2d12;
 
-  /* === VIOLET ACCENT === */
-  --v-400: #a78bfa;
-  --v-500: #8b5cf6;
-  --v-600: #7c3aed;
+  /* === WARM AMBER ACCENT === */
+  --v-400: #fbbf24;
+  --v-500: #f59e0b;
+  --v-600: #d97706;
 
-  /* === SUCCESS / GREEN === */
-  --g-400: #34d399;
-  --g-500: #10b981;
-  --g-600: #059669;
+  /* === SUCCESS / SAGE GREEN === */
+  --g-400: #4ade80;
+  --g-500: #22c55e;
+  --g-600: #16a34a;
 
   /* === DANGER / RED === */
   --r-400: #fb7185;
-  --r-500: #f43f5e;
+  --r-500: #e11d48;
 
   /* === WARNING / AMBER === */
   --a-400: #fbbf24;
-  --a-500: #f59e0b;
+  --a-500: #d97706;
 
-  /* === NEUTRALS === */
+  /* === NEUTRALS (WARM STONE) === */
   --n-0:   #ffffff;
-  --n-50:  #f8fafc;
-  --n-100: #f1f5f9;
-  --n-200: #e2e8f0;
-  --n-300: #cbd5e1;
-  --n-400: #94a3b8;
-  --n-500: #64748b;
-  --n-700: #334155;
-  --n-800: #1e293b;
-  --n-900: #0f172a;
+  --n-50:  #faf8f5;
+  --n-100: #f5f2ec;
+  --n-200: #e7e5e4;
+  --n-300: #d6d3d1;
+  --n-400: #a8a29e;
+  --n-500: #78716c;
+  --n-700: #44403c;
+  --n-800: #292524;
+  --n-900: #1c1917;
 
   /* === SEMANTIC === */
-  --bg:          #f0f4ff;        /* Soft indigo-tinted background */
+  --bg:          #faf8f5;
   --surface:     #ffffff;
-  --surface-2:   #f8fafc;
-  --border:      #e2e8f0;
-  --border-soft: #f1f5f9;
+  --surface-2:   #f5f2ec;
+  --border:      #e7e5e4;
+  --border-soft: #f5f5f4;
 
-  --text-h:  #0f172a;     /* Headings */
-  --text-b:  #334155;     /* Body */
-  --text-s:  #64748b;     /* Secondary */
-  --text-m:  #94a3b8;     /* Muted */
+  --text-h:  #1c1917;
+  --text-b:  #44403c;
+  --text-s:  #78716c;
+  --text-m:  #a8a29e;
 
   /* === GRADIENTS === */
-  --grad-brand:   linear-gradient(135deg, #4f46e5, #8b5cf6);
-  --grad-emerald: linear-gradient(135deg, #10b981, #34d399);
-  --grad-danger:  linear-gradient(135deg, #f43f5e, #fb7185);
-  --grad-gold:    linear-gradient(135deg, #f59e0b, #fbbf24);
-  --grad-hero:    linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+  --grad-brand:   linear-gradient(135deg, #ea580c, #f97316);
+  --grad-emerald: linear-gradient(135deg, #16a34a, #22c55e);
+  --grad-danger:  linear-gradient(135deg, #e11d48, #fb7185);
+  --grad-gold:    linear-gradient(135deg, #d97706, #fbbf24);
+  --grad-hero:    linear-gradient(135deg, #fff7ed 0%, #ffffff 60%, #f0fdf4 100%);
 
   /* === SHADOWS === */
-  --sh-xs: 0 1px 2px rgba(15,23,42,0.05);
-  --sh-sm: 0 1px 4px rgba(15,23,42,0.06), 0 2px 8px rgba(15,23,42,0.04);
-  --sh-md: 0 4px 12px rgba(15,23,42,0.08), 0 2px 6px rgba(15,23,42,0.04);
-  --sh-lg: 0 8px 32px rgba(15,23,42,0.10), 0 4px 12px rgba(15,23,42,0.06);
-  --sh-xl: 0 16px 48px rgba(15,23,42,0.12), 0 8px 20px rgba(15,23,42,0.06);
-  --sh-brand: 0 8px 28px rgba(99,102,241,0.30);
-  --sh-green: 0 8px 28px rgba(16,185,129,0.25);
+  --sh-xs: 0 1px 2px rgba(28,25,23,0.04);
+  --sh-sm: 0 1px 4px rgba(28,25,23,0.05), 0 2px 8px rgba(28,25,23,0.03);
+  --sh-md: 0 4px 12px rgba(28,25,23,0.06), 0 2px 6px rgba(28,25,23,0.03);
+  --sh-lg: 0 8px 28px rgba(28,25,23,0.07), 0 4px 12px rgba(28,25,23,0.04);
+  --sh-xl: 0 16px 40px rgba(28,25,23,0.09), 0 8px 16px rgba(28,25,23,0.04);
+  --sh-brand: 0 6px 20px rgba(234,88,12,0.22);
+  --sh-green: 0 6px 20px rgba(22,163,74,0.20);
 
   /* === RADII === */
   --r-sm:  8px;
@@ -148,7 +148,7 @@ a:hover { color: var(--p-600); }
   color: #fff;
   box-shadow: var(--sh-brand);
 }
-.btn-primary:hover { filter: brightness(1.08); box-shadow: 0 12px 36px rgba(99,102,241,0.40); color: #fff; transform: translateY(-1px); }
+.btn-primary:hover { filter: brightness(1.06); box-shadow: 0 10px 28px rgba(234,88,12,0.30); color: #fff; transform: translateY(-1px); }
 
 .btn-success {
   background: var(--grad-emerald);
@@ -274,7 +274,7 @@ a:hover { color: var(--p-600); }
 }
 .kc-table tbody tr { border-bottom: 1px solid var(--border-soft); transition: background var(--t-fast) var(--ease); }
 .kc-table tbody tr:last-child { border-bottom: none; }
-.kc-table tbody tr:hover { background: #f5f6ff; }
+.kc-table tbody tr:hover { background: #fff7ed; }
 .kc-table tbody td { padding: 1rem 1.5rem; }
 
 /* ── Form Controls ───────────────────────────────────────── */
@@ -294,8 +294,8 @@ a:hover { color: var(--p-600); }
   appearance: none;
 }
 .kc-input:focus, .kc-select:focus, .kc-textarea:focus {
-  border-color: var(--p-500);
-  box-shadow: 0 0 0 3px rgba(99,102,241,0.14);
+  border-color: var(--p-600);
+  box-shadow: 0 0 0 3px rgba(234,88,12,0.14);
   background: #fff;
 }
 .kc-input::placeholder { color: var(--n-300); }

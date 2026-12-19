@@ -6,16 +6,13 @@
 {% block meta_keywords %}contact kharchagraph, support team, prabhakar kr singh email, sadique hussain guidelink, budget feedback, report bug expense tracker{% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden rounded-3xl border border-slate-100 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 p-6 sm:p-8 md:p-12 mb-8 sm:mb-12">
-    <div class="absolute -top-14 -right-10 w-48 h-48 rounded-full bg-indigo-100/60 blur-3xl"></div>
-    <div class="absolute -bottom-14 -left-10 w-48 h-48 rounded-full bg-cyan-100/60 blur-3xl"></div>
-
-    <div class="relative max-w-3xl mx-auto text-center">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-4">Contact Bureau</span>
-        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+<section class="bg-white border border-[#E7E5E4] rounded-3xl p-6 sm:p-8 md:p-12 mb-8 sm:mb-10 shadow-xs">
+    <div class="max-w-3xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF7ED] border border-[#FED7AA] text-[#EA580C] text-xs font-bold uppercase tracking-wider mb-4">Contact Bureau</span>
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#1C1917] leading-tight">
             Get In Touch
         </h1>
-        <p class="mt-3 sm:mt-4 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
+        <p class="mt-3 sm:mt-4 text-[#57534E] text-sm sm:text-base md:text-lg leading-relaxed">
             Have feedback, bug reports, or feature requests? Send us a message or connect with the developers directly.
         </p>
     </div>
@@ -24,44 +21,40 @@
 <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
     <!-- Contact Details Card -->
     <section class="lg:col-span-1 space-y-6">
-        <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <h2 class="text-xl font-bold text-slate-900 mb-6">Our Location</h2>
-            <div class="space-y-4 text-sm text-slate-600">
+        <div class="bg-white border border-[#E7E5E4] rounded-3xl p-6 sm:p-8 shadow-xs">
+            <h2 class="text-xl font-bold text-[#1C1917] mb-6">Our Location</h2>
+            <div class="space-y-4 text-sm text-[#57534E]">
                 <p class="flex items-start gap-3">
-                    <i class="fas fa-map-marker-alt text-indigo-600 mt-1"></i>
+                    <i class="fas fa-map-marker-alt text-[#EA580C] mt-1"></i>
                     <span>Bihar, India</span>
                 </p>
                 <p class="flex items-start gap-3">
-                    <i class="fas fa-envelope text-rose-500 mt-1"></i>
-                    <a href="mailto:kharchagraph@gmail.com" class="text-indigo-600 font-semibold hover:underline break-all">kharchagraph@gmail.com</a>
+                    <i class="fas fa-envelope text-[#EA580C] mt-1"></i>
+                    <a href="mailto:kharchagraph@gmail.com" class="text-[#EA580C] font-semibold hover:underline break-all">kharchagraph@gmail.com</a>
                 </p>
             </div>
             
-            <div class="mt-8 pt-8 border-t border-slate-100">
-                <h3 class="text-sm font-bold text-slate-950 uppercase tracking-widest mb-4">Engineering Team</h3>
+            <div class="mt-8 pt-8 border-t border-[#F5F5F4]">
+                <h3 class="text-xs font-bold text-[#78716C] uppercase tracking-widest mb-4">Engineering Team</h3>
                 <div class="space-y-4">
-                    <!-- Developer -->
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full overflow-hidden bg-slate-100">
-                            <img src="https://avatars.githubusercontent.com/u/234536043?v=4" 
-                                 onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Prabhakar+Singh&background=10b981&color=fff';"
-                                 alt="Prabhakar Kr Singh" class="w-full h-full object-cover">
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-[#FAF8F5] border border-[#E7E5E4] flex-shrink-0">
+                            <img src="{% static 'images/prabhakar.jpg' %}" 
+                                 alt="Prabhakar Kr Singh" class="w-full h-full object-cover object-top">
                         </div>
                         <div>
-                            <p class="text-sm font-bold text-slate-900">Prabhakar Kr Singh</p>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase">Developer</p>
+                            <p class="text-sm font-bold text-[#1C1917]">Prabhakar Kr Singh</p>
+                            <p class="text-[10px] text-[#78716C] font-bold uppercase">Developer</p>
                         </div>
                     </div>
-                    <!-- Mentor -->
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full overflow-hidden bg-slate-100">
-                            <img src="https://tymiqly.com/images/sadique-hussain.png" 
-                                 onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Sadique+Hussain&background=eee&color=4F46E5';"
+                        <div class="w-10 h-10 rounded-full overflow-hidden bg-[#FFF7ED] border border-[#FED7AA] flex-shrink-0">
+                            <img src="{% static 'images/sadique.jpg' %}"
                                  alt="Sadique Hussain" class="w-full h-full object-cover">
                         </div>
                         <div>
-                            <p class="text-sm font-bold text-slate-900">Sadique Hussain</p>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase">Guide & Supporter</p>
+                            <p class="text-sm font-bold text-[#1C1917]">Sadique Hussain</p>
+                            <p class="text-[10px] text-[#78716C] font-bold uppercase">Guide &amp; Supporter</p>
                         </div>
                     </div>
                 </div>
@@ -71,35 +64,35 @@
 
     <!-- Query Form -->
     <section class="lg:col-span-2">
-        <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <h2 class="text-xl font-bold text-slate-900 mb-6">Send Us a Message</h2>
-            <form method="post" action="" class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you for your message! This is a demo form.'); this.reset();">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-[#E7E5E4] rounded-3xl p-6 sm:p-8 shadow-xs">
+            <h2 class="text-xl font-bold text-[#1C1917] mb-6">Send Us a Message</h2>
+            <form method="post" action="" class="space-y-5" onsubmit="event.preventDefault(); alert('Thank you for your message! This is a demo form.'); this.reset();">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="space-y-2">
-                        <label for="name" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Full Name</label>
+                        <label for="name" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">Full Name</label>
                         <input type="text" id="name" name="name" required placeholder="John Doe"
-                               class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all">
+                               class="block w-full px-4 py-3.5 bg-[#FAF8F5] border border-[#E7E5E4] rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:ring-[#EA580C] focus:bg-white outline-none transition-all">
                     </div>
                     <div class="space-y-2">
-                        <label for="email" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Email Address</label>
+                        <label for="email" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">Email Address</label>
                         <input type="email" id="email" name="email" required placeholder="john@example.com"
-                               class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all">
+                               class="block w-full px-4 py-3.5 bg-[#FAF8F5] border border-[#E7E5E4] rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:ring-[#EA580C] focus:bg-white outline-none transition-all">
                     </div>
                 </div>
                 
                 <div class="space-y-2">
-                    <label for="subject" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Subject</label>
+                    <label for="subject" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">Subject</label>
                     <input type="text" id="subject" name="subject" required placeholder="Feedback / Bug Report / Question"
-                           class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all">
+                           class="block w-full px-4 py-3.5 bg-[#FAF8F5] border border-[#E7E5E4] rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:ring-[#EA580C] focus:bg-white outline-none transition-all">
                 </div>
 
                 <div class="space-y-2">
-                    <label for="message" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Message</label>
+                    <label for="message" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">Message</label>
                     <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."
-                              class="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:ring-indigo-500 focus:bg-white outline-none transition-all"></textarea>
+                              class="block w-full px-4 py-3.5 bg-[#FAF8F5] border border-[#E7E5E4] rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:ring-[#EA580C] focus:bg-white outline-none transition-all"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-slate-900 text-white text-sm font-black uppercase tracking-[0.2em] py-4 rounded-2xl shadow-xl shadow-slate-100 hover:bg-slate-800 transition-all">
+                <button type="submit" class="w-full bg-[#EA580C] text-white text-sm font-black uppercase tracking-[0.15em] py-4 rounded-2xl shadow-sm hover:bg-[#C2410C] transition-all">
                     Send Message
                 </button>
             </form>

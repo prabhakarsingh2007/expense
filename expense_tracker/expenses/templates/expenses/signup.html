@@ -6,24 +6,24 @@
 {% block meta_keywords %}register kharchagraph, signup free expense tracker, track budget account creation{% endblock %}
 
 {% block content %}
-<div class="min-h-[65vh] sm:min-h-[80vh] flex items-center justify-center py-4 sm:py-12 px-0 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full space-y-6 sm:space-y-8">
+<div class="min-h-[65vh] sm:min-h-[75vh] flex items-center justify-center py-4 sm:py-10 px-0 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-6">
         
         <div class="text-center">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#1C1917] tracking-tight mb-2">
                 Create Account
-            </h2>
-            <p class="text-slate-500 font-medium text-sm">
-                Join us to manage your expenses and budget smarter
+            </h1>
+            <p class="text-[#78716C] font-medium text-sm">
+                Join us to manage your expenses and budget calmly
             </p>
         </div>
 
-        <div class="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-2xl shadow-indigo-100 border border-slate-100 overflow-hidden relative">
-            <div class="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500"></div>
+        <div class="bg-white rounded-3xl shadow-sm border border-[#E7E5E4] overflow-hidden">
+            <div class="h-1.5 w-full bg-[#EA580C]"></div>
 
             <div class="p-6 sm:p-10">
                 {% if form.non_field_errors %}
-                <div class="mb-6 p-4 bg-rose-50 border border-rose-100 rounded-2xl">
+                <div class="mb-6 p-4 bg-rose-50 border border-rose-200 rounded-2xl">
                     {% for error in form.non_field_errors %}
                         <p class="text-xs font-bold text-rose-600 flex items-center gap-2">
                             <i class="fas fa-circle-exclamation"></i> {{ error }}
@@ -32,21 +32,20 @@
                 </div>
                 {% endif %}
 
-                <form method="post" class="space-y-6">
+                <form method="post" class="space-y-5">
                     {% csrf_token %}
 
-                    <!-- Username Field -->
                     <div class="space-y-2">
-                        <label for="id_username" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">
+                        <label for="id_username" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">
                             Username
                         </label>
                         <div class="relative group">
-                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A8A29E] group-focus-within:text-[#EA580C] transition-colors">
                                 <i class="fas fa-user-circle"></i>
                             </div>
                             <input type="text" name="username" id="id_username" required
                                    value="{{ form.username.value|default_if_none:'' }}"
-                                   class="block w-full pl-11 pr-4 py-4 bg-slate-50 border {% if form.username.errors %}border-rose-300 focus:ring-rose-500{% else %}border-slate-200 focus:ring-indigo-500{% endif %} rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:bg-white outline-none transition-all placeholder:text-slate-300"
+                                   class="block w-full pl-11 pr-4 py-3.5 bg-[#FAF8F5] border {% if form.username.errors %}border-rose-300 focus:ring-rose-500{% else %}border-[#E7E5E4] focus:ring-[#EA580C]{% endif %} rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:bg-white outline-none transition-all placeholder:text-[#A8A29E]"
                                    placeholder="Choose a username">
                         </div>
                         {% if form.username.errors %}
@@ -57,20 +56,19 @@
                         {% endif %}
                     </div>
 
-                    <!-- Password Field -->
                     <div class="space-y-2">
-                        <label for="id_password1" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">
+                        <label for="id_password1" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">
                             Password
                         </label>
                         <div class="relative group">
-                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A8A29E] group-focus-within:text-[#EA580C] transition-colors">
                                 <i class="fas fa-lock"></i>
                             </div>
                             <input type="password" name="password1" id="id_password1" required
-                                   class="block w-full pl-11 pr-12 py-4 bg-slate-50 border {% if form.password1.errors %}border-rose-300 focus:ring-rose-500{% else %}border-slate-200 focus:ring-indigo-500{% endif %} rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:bg-white outline-none transition-all placeholder:text-slate-300"
+                                   class="block w-full pl-11 pr-12 py-3.5 bg-[#FAF8F5] border {% if form.password1.errors %}border-rose-300 focus:ring-rose-500{% else %}border-[#E7E5E4] focus:ring-[#EA580C]{% endif %} rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:bg-white outline-none transition-all placeholder:text-[#A8A29E]"
                                    placeholder="••••••••">
                             <button type="button" onclick="togglePassword('id_password1', 'toggle_password1')" 
-                                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none transition-colors">
+                                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-[#A8A29E] hover:text-[#57534E] focus:outline-none transition-colors">
                                 <i id="toggle_password1" class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -82,20 +80,19 @@
                         {% endif %}
                     </div>
 
-                    <!-- Confirm Password Field -->
                     <div class="space-y-2">
-                        <label for="id_password2" class="block text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">
+                        <label for="id_password2" class="block text-xs font-bold text-[#78716C] uppercase tracking-widest ml-1">
                             Confirm Password
                         </label>
                         <div class="relative group">
-                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A8A29E] group-focus-within:text-[#EA580C] transition-colors">
                                 <i class="fas fa-shield-halved"></i>
                             </div>
                             <input type="password" name="password2" id="id_password2" required
-                                   class="block w-full pl-11 pr-12 py-4 bg-slate-50 border {% if form.password2.errors %}border-rose-300 focus:ring-rose-500{% else %}border-slate-200 focus:ring-indigo-500{% endif %} rounded-2xl text-slate-700 font-semibold focus:ring-2 focus:bg-white outline-none transition-all placeholder:text-slate-300"
+                                   class="block w-full pl-11 pr-12 py-3.5 bg-[#FAF8F5] border {% if form.password2.errors %}border-rose-300 focus:ring-rose-500{% else %}border-[#E7E5E4] focus:ring-[#EA580C]{% endif %} rounded-2xl text-[#1C1917] font-semibold focus:ring-2 focus:bg-white outline-none transition-all placeholder:text-[#A8A29E]"
                                    placeholder="••••••••">
                             <button type="button" onclick="togglePassword('id_password2', 'toggle_password2')" 
-                                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none transition-colors">
+                                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-[#A8A29E] hover:text-[#57534E] focus:outline-none transition-colors">
                                 <i id="toggle_password2" class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -107,29 +104,22 @@
                         {% endif %}
                     </div>
 
-                    <!-- Centered Button -->
-                    <div class="pt-4 flex justify-center">
-                        <button type="submit" class="w-full bg-indigo-600 text-white text-sm font-black uppercase tracking-[0.2em] py-5 rounded-2xl shadow-xl shadow-indigo-100 hover:bg-indigo-700 hover:scale-[1.01] active:scale-[0.99] transition-all">
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-[#EA580C] text-white text-sm font-black uppercase tracking-[0.15em] py-4 rounded-2xl shadow-sm hover:bg-[#C2410C] active:scale-[0.99] transition-all">
                             Create Account
                         </button>
                     </div>
                 </form>
 
-                <div class="mt-10 text-center border-t border-slate-50 pt-8">
-                    <p class="text-slate-500 text-sm font-medium">
+                <div class="mt-8 text-center border-t border-[#F5F5F4] pt-6">
+                    <p class="text-[#78716C] text-sm font-medium">
                         Already have an account? 
-                        <a href="{% url 'login' %}" class="text-indigo-600 font-extrabold hover:text-indigo-800 transition-colors ml-1">
+                        <a href="{% url 'login' %}" class="text-[#EA580C] font-extrabold hover:text-[#C2410C] transition-colors ml-1 no-underline">
                             Log In
                         </a>
                     </p>
                 </div>
             </div>
-        </div>
-
-        <div class="flex items-center justify-center gap-2 opacity-30 select-none">
-            <span class="w-8 h-[1px] bg-slate-400"></span>
-            <span class="text-[10px] font-black uppercase tracking-[0.4em] text-slate-600">KharchaGraph</span>
-            <span class="w-8 h-[1px] bg-slate-400"></span>
         </div>
     </div>
 </div>
@@ -149,16 +139,4 @@
         }
     }
 </script>
-
-<style>
-    @keyframes gradientShift {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-    .bg-gradient-to-r {
-        background-size: 200% 200%;
-        animation: gradientShift 4s ease infinite;
-    }
-</style>
 {% endblock %}
